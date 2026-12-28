@@ -3,9 +3,10 @@
 # Clean-room Iranian adaptation — pure Persian typography, 30°/60°/90° distance rings & PB2002 plates.
 set -euo pipefail
 
-GMT="${GMT_BIN:-/raid-manaslu/maref/Software/gmt/bin/gmt}"
-REPO="/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi"
-DATA="/raid2-gpu2/maref/GMT-Farsi-Data"
+GMT="${GMT_BIN:-gmt}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="${GMT_FARSI_REPO:-$(cd "${SCRIPT_DIR}/../.." && pwd)}"
+DATA="${GMT_FARSI_DATA_DIR:-${HOME}/GMT-Farsi-Data}"
 FA="${REPO}/scripts/gmt_persian.py"
 OUT="${REPO}/docs/assets/figures"
 mkdir -p "$OUT"
@@ -16,9 +17,9 @@ trap 'rm -rf "$TMP"' EXIT
 cd "$TMP"
 
 # Convert PB2002 GeoJSON plate boundaries to GMT multisegment once
-/raid-manaslu/maref/Software/anaconda3/envs/sp/bin/python - <<'PY'
+python3 - <<'PY'
 import json
-gj = json.load(open("/raid2-gpu2/maref/GMT-Farsi-Data/gem_faults/PB2002_boundaries.json"))
+gj = json.load(open(__import__("os").path.expanduser(__import__("os").environ.get("GMT_FARSI_DATA_DIR", "~/GMT-Farsi-Data")) + "/gem_faults/PB2002_boundaries.json"))
 with open("pb2002.gmt", "w") as f:
     for ft in gj["features"]:
         g = ft["geometry"]

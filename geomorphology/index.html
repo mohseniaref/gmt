@@ -2022,59 +2022,60 @@
 
 <details class="example">
 <summary>مشاهده و کپی کد کامل اسکریپت قابل اجرا (<code>12_alborz_slope_geomorphology.sh</code>)</summary>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="ch">#!/usr/bin/env bash</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Example 12: Central Alborz &amp; Mt. Damavand Topographic Slope Map (Geomorphology)</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Clean-room adaptation of gmt-examples/slope using real SRTM15 15-arcsec (@earth_relief_15s)</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># over Central Alborz &amp; Caspian Coast (49.5E-54.5E, 35.0N-37.3N).</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nv">GMT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">GMT_BIN</span><span class="k">:-</span><span class="p">/raid-manaslu/maref/Software/gmt/bin/gmt</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nv">REPO</span><span class="o">=</span><span class="s2">"/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi"</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nv">FA</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/scripts/gmt_persian.py"</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nv">OUT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/docs/assets/figures"</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GS_FONTPATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span><span class="s2">/.local/share/fonts/persian"</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nv">TMP</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nb">trap</span><span class="w"> </span><span class="s1">'rm -rf "$TMP"'</span><span class="w"> </span>EXIT
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$TMP</span><span class="s2">"</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="nv">REGION</span><span class="o">=</span><span class="s2">"49.5/54.5/35.0/37.3"</span>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>grdcut<span class="w"> </span>@earth_relief_15s<span class="w"> </span>-R<span class="si">${</span><span class="nv">REGION</span><span class="si">}</span><span class="w"> </span>-Galborz_dem.nc
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="c1"># Compute exact geographic slope magnitude (dz/dr) on WGS84 ellipsoid and convert to degrees</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>grdgradient<span class="w"> </span>alborz_dem.nc<span class="w"> </span>-D<span class="w"> </span>-Sgrad.nc<span class="w"> </span>-fg
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>grdmath<span class="w"> </span>grad.nc<span class="w"> </span><span class="nv">ATAND</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>alborz_slope.nc
-<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>begin<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/fig12_alborz_slope_geomorphology"</span><span class="w"> </span>png,pdf<span class="w"> </span>E300
-<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>MAP_FRAME_TYPE<span class="w"> </span>fancy<span class="w"> </span>MAP_FRAME_WIDTH<span class="w"> </span><span class="m">0</span>.11c<span class="w"> </span>FONT_ANNOT_PRIMARY<span class="w"> </span><span class="m">8</span>.5p,Helvetica,black<span class="w"> </span>FORMAT_GEO_MAP<span class="w"> </span>ddd.xF
-<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>
-<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>makecpt<span class="w"> </span>-Clajolla<span class="w"> </span>-T0/35/1<span class="w"> </span>-Z<span class="w"> </span>-H<span class="w"> </span>&gt;<span class="w"> </span>slope.cpt
-<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>grdimage<span class="w"> </span>alborz_slope.nc<span class="w"> </span>-R<span class="si">${</span><span class="nv">REGION</span><span class="si">}</span><span class="w"> </span>-JM16c<span class="w"> </span>-Cslope.cpt<span class="w"> </span>-Bxa1f0.5<span class="w"> </span>-Bya0.5f0.25<span class="w"> </span>-BWSne
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>coast<span class="w"> </span>-Df<span class="w"> </span>-S#bae6fd<span class="w"> </span>-W1/0.6p,#0369a1
-<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>
-<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">  </span><span class="c1"># Mark Tehran and Mt. Damavand (5610 m)</span>
-<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"51.389 35.689"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>-Ss0.26c<span class="w"> </span>-G#dc2626<span class="w"> </span>-W0.7p,white
-<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"52.109 35.952"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>-St0.32c<span class="w"> </span>-G#7c3aed<span class="w"> </span>-W0.7p,white
-<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>
-<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>colorbar<span class="w"> </span>-DJBC+w12.5c/0.35c+o0c/0.82c+h+e<span class="w"> </span>-Cslope.cpt<span class="w"> </span>-Bxa5f2.5
-<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>
-<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"نقشه ژئومورفولوژی شیب توپوگرافی البرز مرکزی و قله دماوند (SRTM15 — تفکیک‌پذیری ۱۵ ثانیه قوسی)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="w">    </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.75c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 11.8"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"محاسبه اندازه گرادیان کروی با grdgradient -D -S -fg و تبدیل به درجه شیب با grdmath ATAND (طیف Crameri lajolla)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="w">    </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.20c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Estedad Medium 7.6"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#475569"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"زاویه شیب توپوگرافی (درجه)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="w">    </span>--anchor<span class="w"> </span>BC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>TC<span class="w"> </span>--offset<span class="w"> </span>0c/1.68c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Regular 9"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a>
-<a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"تهران"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">51</span>.39<span class="w"> </span>--lat<span class="w"> </span><span class="m">35</span>.42<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 9"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#991b1b"</span><span class="w"> </span>--halo-color<span class="w"> </span>white<span class="w"> </span>--halo-width<span class="w"> </span><span class="m">2</span>.4<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"قله دماوند (۵۶۱۰ متر)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">52</span>.85<span class="w"> </span>--lat<span class="w"> </span><span class="m">36</span>.12<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Estedad Bold 8"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#5b21b6"</span><span class="w"> </span>--bg<span class="w"> </span><span class="s2">"#ffffffdd"</span><span class="w"> </span>--border<span class="w"> </span><span class="s2">"#7c3aed"</span><span class="w"> </span>--border-width<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--pad-x<span class="w"> </span><span class="m">3</span><span class="w"> </span>--pad-y<span class="w"> </span><span class="m">1</span>.5<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"دریای خزر"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">51</span>.4<span class="w"> </span>--lat<span class="w"> </span><span class="m">37</span>.05<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 10"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0c4a6e"</span><span class="w"> </span>--halo-color<span class="w"> </span>white<span class="w"> </span>--halo-width<span class="w"> </span><span class="m">2</span>.2<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>end
-<a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Generated </span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/fig12_alborz_slope_geomorphology.png"</span>
-</code></pre></div>
+<p>```bash</p>
+<h1 id="usrbinenv-bash">!/usr/bin/env bash<a class="headerlink" href="#usrbinenv-bash" title="Permanent link">&para;</a></h1>
+<h1 id="example-12-central-alborz-mt-damavand-topographic-slope-map-geomorphology">Example 12: Central Alborz &amp; Mt. Damavand Topographic Slope Map (Geomorphology)<a class="headerlink" href="#example-12-central-alborz-mt-damavand-topographic-slope-map-geomorphology" title="Permanent link">&para;</a></h1>
+<h1 id="clean-room-adaptation-of-gmt-examplesslope-using-real-srtm15-15-arcsec-earth_relief_15s">Clean-room adaptation of gmt-examples/slope using real SRTM15 15-arcsec (@earth_relief_15s)<a class="headerlink" href="#clean-room-adaptation-of-gmt-examplesslope-using-real-srtm15-15-arcsec-earth_relief_15s" title="Permanent link">&para;</a></h1>
+<h1 id="over-central-alborz-caspian-coast-495e-545e-350n-373n">over Central Alborz &amp; Caspian Coast (49.5E-54.5E, 35.0N-37.3N).<a class="headerlink" href="#over-central-alborz-caspian-coast-495e-545e-350n-373n" title="Permanent link">&para;</a></h1>
+<p>set -euo pipefail</p>
+<p>GMT="<span class="arithmatex">\({GMT_BIN:-gmt}"
+SCRIPT_DIR="\)</span>(cd "<span BASH_SOURCE_0_ class="arithmatex">\((dirname "\)</span>")" &amp;&amp; pwd)"</p>
 </details>
+<p>REPO="<span class="arithmatex">\({GMT_FARSI_REPO:-\)</span>(cd "<span REPO class="arithmatex">\({SCRIPT_DIR}/../.." &amp;&amp; pwd)}"
+    FA="\)</span>/scripts/gmt_persian.py"
+    OUT="<span class="arithmatex">\({REPO}/docs/assets/figures"
+    mkdir -p "\)</span>OUT"
+    export GS_FONTPATH="${HOME}/.local/share/fonts/persian"</p>
+<div class="highlight"><pre><span></span><code>TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+cd "$TMP"
+
+REGION="49.5/54.5/35.0/37.3"
+"$GMT" grdcut @earth_relief_15s -R${REGION} -Galborz_dem.nc
+# Compute exact geographic slope magnitude (dz/dr) on WGS84 ellipsoid and convert to degrees
+"$GMT" grdgradient alborz_dem.nc -D -Sgrad.nc -fg
+"$GMT" grdmath grad.nc ATAND = alborz_slope.nc
+
+"$GMT" begin "${OUT}/fig12_alborz_slope_geomorphology" png,pdf E300
+  "$GMT" set MAP_FRAME_TYPE fancy MAP_FRAME_WIDTH 0.11c FONT_ANNOT_PRIMARY 8.5p,Helvetica,black FORMAT_GEO_MAP ddd.xF
+
+  "$GMT" makecpt -Clajolla -T0/35/1 -Z -H &gt; slope.cpt
+  "$GMT" grdimage alborz_slope.nc -R${REGION} -JM16c -Cslope.cpt -Bxa1f0.5 -Bya0.5f0.25 -BWSne
+  "$GMT" coast -Df -S#bae6fd -W1/0.6p,#0369a1
+
+  # Mark Tehran and Mt. Damavand (5610 m)
+  echo "51.389 35.689" | "$GMT" plot -Ss0.26c -G#dc2626 -W0.7p,white
+  echo "52.109 35.952" | "$GMT" plot -St0.32c -G#7c3aed -W0.7p,white
+
+  "$GMT" colorbar -DJBC+w12.5c/0.35c+o0c/0.82c+h+e -Cslope.cpt -Bxa5f2.5
+
+  "$FA" place "نقشه ژئومورفولوژی شیب توپوگرافی البرز مرکزی و قله دماوند (SRTM15 — تفکیک‌پذیری ۱۵ ثانیه قوسی)" \
+    --anchor TC --outside --justify BC --offset 0c/0.75c \
+    --font "Vazirmatn Bold 11.8" --color "#0f172a" --gmt "$GMT"
+  "$FA" place "محاسبه اندازه گرادیان کروی با grdgradient -D -S -fg و تبدیل به درجه شیب با grdmath ATAND (طیف Crameri lajolla)" \
+    --anchor TC --outside --justify BC --offset 0c/0.20c \
+    --font "Estedad Medium 7.6" --color "#475569" --gmt "$GMT"
+  "$FA" place "زاویه شیب توپوگرافی (درجه)" \
+    --anchor BC --outside --justify TC --offset 0c/1.68c \
+    --font "Vazirmatn Regular 9" --color "#0f172a" --gmt "$GMT"
+
+  "$FA" place "تهران" --lon 51.39 --lat 35.42 --font "Vazirmatn Bold 9" --color "#991b1b" --halo-color white --halo-width 2.4 --gmt "$GMT"
+  "$FA" place "قله دماوند (۵۶۱۰ متر)" --lon 52.85 --lat 36.12 --font "Estedad Bold 8" --color "#5b21b6" --bg "#ffffffdd" --border "#7c3aed" --border-width 0.5 --pad-x 3 --pad-y 1.5 --gmt "$GMT"
+  "$FA" place "دریای خزر" --lon 51.4 --lat 37.05 --font "Vazirmatn Bold 10" --color "#0c4a6e" --halo-color white --halo-width 2.2 --gmt "$GMT"
+"$GMT" end
+echo "Generated ${OUT}/fig12_alborz_slope_geomorphology.png"
+```
+</code></pre></div>
 
 
 

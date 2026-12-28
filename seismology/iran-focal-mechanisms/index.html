@@ -2048,53 +2048,54 @@
 
 <details class="example">
 <summary>مشاهده و کپی کد کامل اسکریپت قابل اجرا (<code>08_iran_focal_mechanisms.sh</code>)</summary>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="ch">#!/usr/bin/env bash</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Example 08: Earthquake Focal Mechanisms of Iran &amp; Western Asia (Real USGS ComCat / Global CMT Solutions)</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nv">GMT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">GMT_BIN</span><span class="k">:-</span><span class="p">/raid-manaslu/maref/Software/gmt/bin/gmt</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nv">REPO</span><span class="o">=</span><span class="s2">"/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi"</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nv">PROC</span><span class="o">=</span><span class="s2">"/raid2-gpu2/maref/GMT-Farsi-Data/processed"</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nv">FA</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/scripts/gmt_persian.py"</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nv">OUT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/docs/assets/figures"</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GS_FONTPATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span><span class="s2">/.local/share/fonts/persian"</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nv">TMP</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nb">trap</span><span class="w"> </span><span class="s1">'rm -rf "$TMP"'</span><span class="w"> </span>EXIT
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$TMP</span><span class="s2">"</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>begin<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/fig08_iran_focal_mechanisms"</span><span class="w"> </span>png,pdf<span class="w"> </span>E300
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>MAP_FRAME_TYPE<span class="w"> </span>fancy<span class="w"> </span>MAP_FRAME_WIDTH<span class="w"> </span><span class="m">0</span>.11c<span class="w"> </span>FONT_ANNOT_PRIMARY<span class="w"> </span><span class="m">8</span>.5p,Helvetica,black<span class="w"> </span>FORMAT_GEO_MAP<span class="w"> </span>dddF
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>grdimage<span class="w"> </span>@earth_relief_02m<span class="w"> </span>-R43.0/64.5/24.0/41.0<span class="w"> </span>-JM16c<span class="w"> </span>-Cgray<span class="w"> </span>-I+d+nt0.5<span class="w"> </span>-Bxa4f2<span class="w"> </span>-Bya4f2<span class="w"> </span>-BWSne
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>coast<span class="w"> </span>-Dh<span class="w"> </span>-S#e0f2fe<span class="w"> </span>-W1/0.45p,#0284c7<span class="w"> </span>-N1/0.6p,#64748b,--
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
-<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/faults/iran_gem_reverse_thrust_unoriented.gmt"</span><span class="w"> </span>-W0.5p,#64748b@40
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/faults/iran_gem_dextral.gmt"</span><span class="w"> </span>-W0.5p,#64748b@40
-<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/faults/iran_gem_sinistral.gmt"</span><span class="w"> </span>-W0.5p,#64748b@40
-<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>
-<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">  </span><span class="c1"># Color focal mechanism compressional quadrants by centroid depth (Crameri batlow reversed)</span>
-<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>makecpt<span class="w"> </span>-Cbatlow<span class="w"> </span>-T0/80/5<span class="w"> </span>-I<span class="w"> </span>-Z<span class="w"> </span>-H<span class="w"> </span>&gt;<span class="w"> </span>depth_meca.cpt
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">  </span><span class="c1"># Aki &amp; Richards convention (-Sa): omit column 10 (event_id) so labels do not clutter beachballs</span>
-<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">  </span>awk<span class="w"> </span><span class="s1">'!/^#/{print $1,$2,$3,$4,$5,$6,$7,$8,$9}'</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/earthquakes/iran_meca_aki_m55.txt"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">    </span><span class="p">|</span><span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>meca<span class="w"> </span>-Sa0.52c<span class="w"> </span>-Zdepth_meca.cpt<span class="w"> </span>-W0.35p,#0f172a<span class="w"> </span>-L0.35p,#0f172a
-<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a>
-<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>colorbar<span class="w"> </span>-DJBC+w12.5c/0.35c+o0c/0.85c+h+e<span class="w"> </span>-Cdepth_meca.cpt<span class="w"> </span>-Bxa10f5
-<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>
-<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"نقشه سازوکارهای کانونی زمین‌لرزه‌های شاخص ایران و غرب آسیا (Mw ≥ 5.5)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="w">    </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.78c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 13"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"۱۲۱ سازوکار کانونی واقعی از تانسورهای گشتاور USGS ComCat و Global CMT (رسم با ماژول gmt meca -Sa)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="w">    </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.22c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Estedad Medium 8"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#475569"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"عمق مرکزوار تانسور گشتاور (کیلومتر) — اندازه توپ ساحلی متناسب با بزرگای گشتاوری Mw"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="w">    </span>--anchor<span class="w"> </span>BC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>TC<span class="w"> </span>--offset<span class="w"> </span>0c/1.75c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Regular 8.8"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>end
-<a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Generated </span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/fig08_iran_focal_mechanisms.png"</span>
-</code></pre></div>
+<p>```bash</p>
+<h1 id="usrbinenv-bash">!/usr/bin/env bash<a class="headerlink" href="#usrbinenv-bash" title="Permanent link">&para;</a></h1>
+<h1 id="example-08-earthquake-focal-mechanisms-of-iran-western-asia-real-usgs-comcat-global-cmt-solutions">Example 08: Earthquake Focal Mechanisms of Iran &amp; Western Asia (Real USGS ComCat / Global CMT Solutions)<a class="headerlink" href="#example-08-earthquake-focal-mechanisms-of-iran-western-asia-real-usgs-comcat-global-cmt-solutions" title="Permanent link">&para;</a></h1>
+<p>set -euo pipefail</p>
+<p>GMT="<span class="arithmatex">\({GMT_BIN:-gmt}"
+SCRIPT_DIR="\)</span>(cd "<span BASH_SOURCE_0_ class="arithmatex">\((dirname "\)</span>")" &amp;&amp; pwd)"</p>
 </details>
+<p>REPO="<span class="arithmatex">\({GMT_FARSI_REPO:-\)</span>(cd "<span class="arithmatex">\({SCRIPT_DIR}/../.." &amp;&amp; pwd)}"
+    PROC="\)</span>{GMT_FARSI_DATA_DIR:-<span REPO class="arithmatex">\({HOME}/GMT-Farsi-Data}/processed"
+    FA="\)</span>/scripts/gmt_persian.py"
+    OUT="<span class="arithmatex">\({REPO}/docs/assets/figures"
+    mkdir -p "\)</span>OUT"
+    export GS_FONTPATH="${HOME}/.local/share/fonts/persian"</p>
+<div class="highlight"><pre><span></span><code>TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+cd "$TMP"
+
+"$GMT" begin "${OUT}/fig08_iran_focal_mechanisms" png,pdf E300
+  "$GMT" set MAP_FRAME_TYPE fancy MAP_FRAME_WIDTH 0.11c FONT_ANNOT_PRIMARY 8.5p,Helvetica,black FORMAT_GEO_MAP dddF
+
+  "$GMT" grdimage @earth_relief_02m -R43.0/64.5/24.0/41.0 -JM16c -Cgray -I+d+nt0.5 -Bxa4f2 -Bya4f2 -BWSne
+  "$GMT" coast -Dh -S#e0f2fe -W1/0.45p,#0284c7 -N1/0.6p,#64748b,--
+
+  "$GMT" plot "${PROC}/faults/iran_gem_reverse_thrust_unoriented.gmt" -W0.5p,#64748b@40
+  "$GMT" plot "${PROC}/faults/iran_gem_dextral.gmt" -W0.5p,#64748b@40
+  "$GMT" plot "${PROC}/faults/iran_gem_sinistral.gmt" -W0.5p,#64748b@40
+
+  # Color focal mechanism compressional quadrants by centroid depth (Crameri batlow reversed)
+  "$GMT" makecpt -Cbatlow -T0/80/5 -I -Z -H &gt; depth_meca.cpt
+  # Aki &amp; Richards convention (-Sa): omit column 10 (event_id) so labels do not clutter beachballs
+  awk '!/^#/{print $1,$2,$3,$4,$5,$6,$7,$8,$9}' "${PROC}/earthquakes/iran_meca_aki_m55.txt" \
+    | "$GMT" meca -Sa0.52c -Zdepth_meca.cpt -W0.35p,#0f172a -L0.35p,#0f172a
+
+  "$GMT" colorbar -DJBC+w12.5c/0.35c+o0c/0.85c+h+e -Cdepth_meca.cpt -Bxa10f5
+
+  "$FA" place "نقشه سازوکارهای کانونی زمین‌لرزه‌های شاخص ایران و غرب آسیا (Mw ≥ 5.5)" \
+    --anchor TC --outside --justify BC --offset 0c/0.78c \
+    --font "Vazirmatn Bold 13" --color "#0f172a" --gmt "$GMT"
+  "$FA" place "۱۲۱ سازوکار کانونی واقعی از تانسورهای گشتاور USGS ComCat و Global CMT (رسم با ماژول gmt meca -Sa)" \
+    --anchor TC --outside --justify BC --offset 0c/0.22c \
+    --font "Estedad Medium 8" --color "#475569" --gmt "$GMT"
+  "$FA" place "عمق مرکزوار تانسور گشتاور (کیلومتر) — اندازه توپ ساحلی متناسب با بزرگای گشتاوری Mw" \
+    --anchor BC --outside --justify TC --offset 0c/1.75c \
+    --font "Vazirmatn Regular 8.8" --color "#0f172a" --gmt "$GMT"
+"$GMT" end
+echo "Generated ${OUT}/fig08_iran_focal_mechanisms.png"
+```
+</code></pre></div>
 
 
 

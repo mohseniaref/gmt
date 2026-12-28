@@ -2100,88 +2100,89 @@
 
 <details class="example">
 <summary>مشاهده و کپی کد کامل اسکریپت قابل اجرا (<code>11_iran_historical_atlas_cliopatria.sh</code>)</summary>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="ch">#!/usr/bin/env bash</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># Example 11: Historical GIS Atlas of Iran (Cliopatria v1.1 WGS84, Apache-2.0)</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Renders 4 documented macro-historical polity slices (Achaemenid 500 BCE, Parthian 91 BCE,</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Sasanian 546 CE, plus Great Seljuk 1090 CE or Safavid if present) with explicit dashed</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># uncertainty frontiers, historical capitals, terrain, and scholarly provenance.</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nv">GMT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">GMT_BIN</span><span class="k">:-</span><span class="p">/raid-manaslu/maref/Software/gmt/bin/gmt</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nv">REPO</span><span class="o">=</span><span class="s2">"/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi"</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nv">PROC</span><span class="o">=</span><span class="s2">"/raid2-gpu2/maref/GMT-Farsi-Data/processed/historical"</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nv">FA</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/scripts/gmt_persian.py"</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nv">OUT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/docs/assets/figures"</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GS_FONTPATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span><span class="s2">/.local/share/fonts/persian"</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nv">TMP</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nb">trap</span><span class="w"> </span><span class="s1">'rm -rf "$TMP"'</span><span class="w"> </span>EXIT
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$TMP</span><span class="s2">"</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>render_hist_map<span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">outname</span><span class="o">=</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">gmt_poly</span><span class="o">=</span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">region</span><span class="o">=</span><span class="s2">"</span><span class="nv">$3</span><span class="s2">"</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">fill_col</span><span class="o">=</span><span class="s2">"</span><span class="nv">$4</span><span class="s2">"</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">line_col</span><span class="o">=</span><span class="s2">"</span><span class="nv">$5</span><span class="s2">"</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">title_fa</span><span class="o">=</span><span class="s2">"</span><span class="nv">$6</span><span class="s2">"</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">subtitle_fa</span><span class="o">=</span><span class="s2">"</span><span class="nv">$7</span><span class="s2">"</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">cap_lon</span><span class="o">=</span><span class="s2">"</span><span class="nv">$8</span><span class="s2">"</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">cap_lat</span><span class="o">=</span><span class="s2">"</span><span class="nv">$9</span><span class="s2">"</span>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">cap_name</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">10</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>begin<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">outname</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>png,pdf<span class="w"> </span>E300
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">    </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>MAP_FRAME_TYPE<span class="w"> </span>fancy<span class="w"> </span>MAP_FRAME_WIDTH<span class="w"> </span><span class="m">0</span>.11c<span class="w"> </span>FONT_ANNOT_PRIMARY<span class="w"> </span>8p,Helvetica,black<span class="w"> </span>FORMAT_GEO_MAP<span class="w"> </span>dddF
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">    </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>grdimage<span class="w"> </span>@earth_relief_05m<span class="w"> </span>-R<span class="si">${</span><span class="nv">region</span><span class="si">}</span><span class="w"> </span>-JM16c<span class="w"> </span>-Cgeo<span class="w"> </span>-I+d+nt0.5<span class="w"> </span>-Bxa10f5<span class="w"> </span>-Bya5f2.5<span class="w"> </span>-BWSne<span class="w"> </span>-t35
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">    </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>coast<span class="w"> </span>-Di<span class="w"> </span>-S#dbeafe<span class="w"> </span>-W1/0.4p,#0284c7<span class="w"> </span>-Ia/0.35p,#38bdf8
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">    </span><span class="c1"># Translucent polity fill + dashed uncertain frontier zone (never imply surveyed modern border!)</span>
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">    </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span><span class="s2">"</span><span class="nv">$gmt_poly</span><span class="s2">"</span><span class="w"> </span>-G<span class="si">${</span><span class="nv">fill_col</span><span class="si">}</span>@55<span class="w"> </span>-W1.5p,<span class="si">${</span><span class="nv">line_col</span><span class="si">}</span>,6p_3p
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="w">    </span><span class="c1"># Principal historical capital</span>
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"%s %s\n"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$cap_lon</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$cap_lat</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>-Ss0.28c<span class="w"> </span>-G#facc15<span class="w"> </span>-W0.8p,#0f172a
-<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">    </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"</span><span class="nv">$cap_name</span><span class="s2">"</span><span class="w"> </span>--lon<span class="w"> </span><span class="s2">"</span><span class="nv">$cap_lon</span><span class="s2">"</span><span class="w"> </span>--lat<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>awk<span class="w"> </span>-v<span class="w"> </span><span class="nv">y</span><span class="o">=</span><span class="s2">"</span><span class="nv">$cap_lat</span><span class="s2">"</span><span class="w"> </span><span class="s1">'BEGIN{printf "%.2f", y-1.15}'</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w">      </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 8.5"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--bg<span class="w"> </span><span class="s2">"#ffffffdd"</span><span class="w"> </span>--border<span class="w"> </span><span class="s2">"#334155"</span><span class="w"> </span>--border-width<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--pad-x<span class="w"> </span><span class="m">3</span><span class="w"> </span>--pad-y<span class="w"> </span><span class="m">1</span>.5<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>
-<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="w">    </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"</span><span class="nv">$title_fa</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="w">      </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.75c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="w">      </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 12.5"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a><span class="w">    </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"</span><span class="nv">$subtitle_fa</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="w">      </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.20c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="w">      </span>--font<span class="w"> </span><span class="s2">"Estedad Medium 7.6"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#475569"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a><span class="w">    </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"منبع مرزها: Cliopatria v1.1 (Seshat / Apache-2.0) — خطوط خط‌چین نشانگر پهنه‌های مرزی تقریبی و متغیر تاریخی است"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a><span class="w">      </span>--anchor<span class="w"> </span>BC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>TC<span class="w"> </span>--offset<span class="w"> </span>0c/0.65c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a><span class="w">      </span>--font<span class="w"> </span><span class="s2">"Estedad Regular 7.6"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#475569"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>end
-<a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a><span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Generated </span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">outname</span><span class="si">}</span><span class="s2">.png"</span>
-<a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a><span class="o">}</span>
-<a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>
-<a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>render_hist_map<span class="w"> </span><span class="s2">"hist_achaemenid_500bce"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/achaemenid_500bce.gmt"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a><span class="w">  </span><span class="s2">"20/78/18/46"</span><span class="w"> </span><span class="s2">"#b45309"</span><span class="w"> </span><span class="s2">"#78350f"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a><span class="w">  </span><span class="s2">"اطلس تاریخی ایران — شاهنشاهی هخامنشی (حدود ۵۰۰ پیش از میلاد)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a><span class="w">  </span><span class="s2">"گستره مستند عصر داریوش بزرگ در پایگاه Cliopatria | پایتخت تشریفاتی: تخت جمشید (پارسه)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a><span class="w">  </span><span class="s2">"52.89"</span><span class="w"> </span><span class="s2">"29.93"</span><span class="w"> </span><span class="s2">"تخت جمشید (پارسه)"</span>
-<a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a>
-<a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a>render_hist_map<span class="w"> </span><span class="s2">"hist_parthian_100bce"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/parthian_100bce.gmt"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a><span class="w">  </span><span class="s2">"34/72/22/45"</span><span class="w"> </span><span class="s2">"#0f766e"</span><span class="w"> </span><span class="s2">"#134e4a"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a><span class="w">  </span><span class="s2">"اطلس تاریخی ایران — شاهنشاهی اشکانی (برش مستند ۹۱ پیش از میلاد)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a><span class="w">  </span><span class="s2">"گستره قلمرو اشکانیان و دولت‌های تابع در پایگاه Cliopatria | پایتخت: تیسفون"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a><span class="w">  </span><span class="s2">"44.58"</span><span class="w"> </span><span class="s2">"33.09"</span><span class="w"> </span><span class="s2">"تیسفون"</span>
-<a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a>
-<a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a>render_hist_map<span class="w"> </span><span class="s2">"hist_sasanian_550ce"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/sasanian_550ce.gmt"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-71" name="__codelineno-0-71" href="#__codelineno-0-71"></a><span class="w">  </span><span class="s2">"32/74/20/46"</span><span class="w"> </span><span class="s2">"#7c3aed"</span><span class="w"> </span><span class="s2">"#4c1d95"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-72" name="__codelineno-0-72" href="#__codelineno-0-72"></a><span class="w">  </span><span class="s2">"اطلس تاریخی ایران — شاهنشاهی ساسانی (برش مستند ۵۴۶ میلادی)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-73" name="__codelineno-0-73" href="#__codelineno-0-73"></a><span class="w">  </span><span class="s2">"دوره خسرو اول (انوشیروان) در پایگاه Cliopatria | پایتخت: تیسفون"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-74" name="__codelineno-0-74" href="#__codelineno-0-74"></a><span class="w">  </span><span class="s2">"44.58"</span><span class="w"> </span><span class="s2">"33.09"</span><span class="w"> </span><span class="s2">"تیسفون"</span>
-<a id="__codelineno-0-75" name="__codelineno-0-75" href="#__codelineno-0-75"></a>
-<a id="__codelineno-0-76" name="__codelineno-0-76" href="#__codelineno-0-76"></a>render_hist_map<span class="w"> </span><span class="s2">"hist_seljuk_1090ce"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/seljuk_1090ce.gmt"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-77" name="__codelineno-0-77" href="#__codelineno-0-77"></a><span class="w">  </span><span class="s2">"26/74/20/46"</span><span class="w"> </span><span class="s2">"#0369a1"</span><span class="w"> </span><span class="s2">"#0c4a6e"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-78" name="__codelineno-0-78" href="#__codelineno-0-78"></a><span class="w">  </span><span class="s2">"اطلس تاریخی ایران — امپراتوری سلجوقیان بزرگ (برش مستند ۱۰۹۴ میلادی)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-79" name="__codelineno-0-79" href="#__codelineno-0-79"></a><span class="w">  </span><span class="s2">"عصر ملکشاه سلجوقی و نظام‌الملک در پایگاه Cliopatria | پایتخت: اصفهان"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-80" name="__codelineno-0-80" href="#__codelineno-0-80"></a><span class="w">  </span><span class="s2">"51.67"</span><span class="w"> </span><span class="s2">"32.65"</span><span class="w"> </span><span class="s2">"اصفهان"</span>
-</code></pre></div>
+<p>```bash</p>
+<h1 id="usrbinenv-bash">!/usr/bin/env bash<a class="headerlink" href="#usrbinenv-bash" title="Permanent link">&para;</a></h1>
+<h1 id="example-11-historical-gis-atlas-of-iran-cliopatria-v11-wgs84-apache-20">Example 11: Historical GIS Atlas of Iran (Cliopatria v1.1 WGS84, Apache-2.0)<a class="headerlink" href="#example-11-historical-gis-atlas-of-iran-cliopatria-v11-wgs84-apache-20" title="Permanent link">&para;</a></h1>
+<h1 id="renders-4-documented-macro-historical-polity-slices-achaemenid-500-bce-parthian-91-bce">Renders 4 documented macro-historical polity slices (Achaemenid 500 BCE, Parthian 91 BCE,<a class="headerlink" href="#renders-4-documented-macro-historical-polity-slices-achaemenid-500-bce-parthian-91-bce" title="Permanent link">&para;</a></h1>
+<h1 id="sasanian-546-ce-plus-great-seljuk-1090-ce-or-safavid-if-present-with-explicit-dashed">Sasanian 546 CE, plus Great Seljuk 1090 CE or Safavid if present) with explicit dashed<a class="headerlink" href="#sasanian-546-ce-plus-great-seljuk-1090-ce-or-safavid-if-present-with-explicit-dashed" title="Permanent link">&para;</a></h1>
+<h1 id="uncertainty-frontiers-historical-capitals-terrain-and-scholarly-provenance">uncertainty frontiers, historical capitals, terrain, and scholarly provenance.<a class="headerlink" href="#uncertainty-frontiers-historical-capitals-terrain-and-scholarly-provenance" title="Permanent link">&para;</a></h1>
+<p>set -euo pipefail</p>
+<p>GMT="<span class="arithmatex">\({GMT_BIN:-gmt}"
+SCRIPT_DIR="\)</span>(cd "<span BASH_SOURCE_0_ class="arithmatex">\((dirname "\)</span>")" &amp;&amp; pwd)"</p>
 </details>
+<p>REPO="<span class="arithmatex">\({GMT_FARSI_REPO:-\)</span>(cd "<span class="arithmatex">\({SCRIPT_DIR}/../.." &amp;&amp; pwd)}"
+    PROC="\)</span>{GMT_FARSI_DATA_DIR:-<span REPO class="arithmatex">\({HOME}/GMT-Farsi-Data}/processed/historical"
+    FA="\)</span>/scripts/gmt_persian.py"
+    OUT="<span class="arithmatex">\({REPO}/docs/assets/figures"
+    mkdir -p "\)</span>OUT"
+    export GS_FONTPATH="${HOME}/.local/share/fonts/persian"</p>
+<div class="highlight"><pre><span></span><code>TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+cd "$TMP"
+
+render_hist_map() {
+  local outname="$1"
+  local gmt_poly="$2"
+  local region="$3"
+  local fill_col="$4"
+  local line_col="$5"
+  local title_fa="$6"
+  local subtitle_fa="$7"
+  local cap_lon="$8"
+  local cap_lat="$9"
+  local cap_name="${10}"
+
+  "$GMT" begin "${OUT}/${outname}" png,pdf E300
+    "$GMT" set MAP_FRAME_TYPE fancy MAP_FRAME_WIDTH 0.11c FONT_ANNOT_PRIMARY 8p,Helvetica,black FORMAT_GEO_MAP dddF
+    "$GMT" grdimage @earth_relief_05m -R${region} -JM16c -Cgeo -I+d+nt0.5 -Bxa10f5 -Bya5f2.5 -BWSne -t35
+    "$GMT" coast -Di -S#dbeafe -W1/0.4p,#0284c7 -Ia/0.35p,#38bdf8
+
+    # Translucent polity fill + dashed uncertain frontier zone (never imply surveyed modern border!)
+    "$GMT" plot "$gmt_poly" -G${fill_col}@55 -W1.5p,${line_col},6p_3p
+
+    # Principal historical capital
+    printf "%s %s\n" "$cap_lon" "$cap_lat" | "$GMT" plot -Ss0.28c -G#facc15 -W0.8p,#0f172a
+    "$FA" place "$cap_name" --lon "$cap_lon" --lat "$(awk -v y="$cap_lat" 'BEGIN{printf "%.2f", y-1.15}')" \
+      --font "Vazirmatn Bold 8.5" --color "#0f172a" --bg "#ffffffdd" --border "#334155" --border-width 0.5 --pad-x 3 --pad-y 1.5 --gmt "$GMT"
+
+    "$FA" place "$title_fa" \
+      --anchor TC --outside --justify BC --offset 0c/0.75c \
+      --font "Vazirmatn Bold 12.5" --color "#0f172a" --gmt "$GMT"
+    "$FA" place "$subtitle_fa" \
+      --anchor TC --outside --justify BC --offset 0c/0.20c \
+      --font "Estedad Medium 7.6" --color "#475569" --gmt "$GMT"
+    "$FA" place "منبع مرزها: Cliopatria v1.1 (Seshat / Apache-2.0) — خطوط خط‌چین نشانگر پهنه‌های مرزی تقریبی و متغیر تاریخی است" \
+      --anchor BC --outside --justify TC --offset 0c/0.65c \
+      --font "Estedad Regular 7.6" --color "#475569" --gmt "$GMT"
+  "$GMT" end
+  echo "Generated ${OUT}/${outname}.png"
+}
+
+render_hist_map "hist_achaemenid_500bce" "${PROC}/achaemenid_500bce.gmt" \
+  "20/78/18/46" "#b45309" "#78350f" \
+  "اطلس تاریخی ایران — شاهنشاهی هخامنشی (حدود ۵۰۰ پیش از میلاد)" \
+  "گستره مستند عصر داریوش بزرگ در پایگاه Cliopatria | پایتخت تشریفاتی: تخت جمشید (پارسه)" \
+  "52.89" "29.93" "تخت جمشید (پارسه)"
+
+render_hist_map "hist_parthian_100bce" "${PROC}/parthian_100bce.gmt" \
+  "34/72/22/45" "#0f766e" "#134e4a" \
+  "اطلس تاریخی ایران — شاهنشاهی اشکانی (برش مستند ۹۱ پیش از میلاد)" \
+  "گستره قلمرو اشکانیان و دولت‌های تابع در پایگاه Cliopatria | پایتخت: تیسفون" \
+  "44.58" "33.09" "تیسفون"
+
+render_hist_map "hist_sasanian_550ce" "${PROC}/sasanian_550ce.gmt" \
+  "32/74/20/46" "#7c3aed" "#4c1d95" \
+  "اطلس تاریخی ایران — شاهنشاهی ساسانی (برش مستند ۵۴۶ میلادی)" \
+  "دوره خسرو اول (انوشیروان) در پایگاه Cliopatria | پایتخت: تیسفون" \
+  "44.58" "33.09" "تیسفون"
+
+render_hist_map "hist_seljuk_1090ce" "${PROC}/seljuk_1090ce.gmt" \
+  "26/74/20/46" "#0369a1" "#0c4a6e" \
+  "اطلس تاریخی ایران — امپراتوری سلجوقیان بزرگ (برش مستند ۱۰۹۴ میلادی)" \
+  "عصر ملکشاه سلجوقی و نظام‌الملک در پایگاه Cliopatria | پایتخت: اصفهان" \
+  "51.67" "32.65" "اصفهان"
+```
+</code></pre></div>
 
 
 

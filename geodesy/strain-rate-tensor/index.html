@@ -2050,58 +2050,59 @@
 
 <details class="example">
 <summary>مشاهده و کپی کد کامل اسکریپت قابل اجرا (<code>07_iran_strain_rate_tensor.sh</code>)</summary>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="ch">#!/usr/bin/env bash</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># Example 07: Independently Computed Horizontal Crustal Strain-Rate Tensor (UNR MIDAS GNSS)</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nv">GMT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">GMT_BIN</span><span class="k">:-</span><span class="p">/raid-manaslu/maref/Software/gmt/bin/gmt</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nv">REPO</span><span class="o">=</span><span class="s2">"/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi"</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nv">PROC</span><span class="o">=</span><span class="s2">"/raid2-gpu2/maref/GMT-Farsi-Data/processed"</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nv">FA</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/scripts/gmt_persian.py"</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nv">OUT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/docs/assets/figures"</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GS_FONTPATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span><span class="s2">/.local/share/fonts/persian"</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nv">TMP</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">trap</span><span class="w"> </span><span class="s1">'rm -rf "$TMP"'</span><span class="w"> </span>EXIT
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$TMP</span><span class="s2">"</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>begin<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/fig07_iran_strain_rate_tensor"</span><span class="w"> </span>png,pdf<span class="w"> </span>E300
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>MAP_FRAME_TYPE<span class="w"> </span>fancy<span class="w"> </span>MAP_FRAME_WIDTH<span class="w"> </span><span class="m">0</span>.11c<span class="w"> </span>FONT_ANNOT_PRIMARY<span class="w"> </span><span class="m">8</span>.5p,Helvetica,black<span class="w"> </span>FORMAT_GEO_MAP<span class="w"> </span>dddF
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">  </span><span class="c1"># Background land/ocean basemap (masked regions with sparse GNSS remain neutral gray!)</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>coast<span class="w"> </span>-R38.0/64.0/23.0/43.0<span class="w"> </span>-JM16c<span class="w"> </span>-Bxa4f2<span class="w"> </span>-Bya4f2<span class="w"> </span>-BWSne<span class="w"> </span>-G#e2e8f0<span class="w"> </span>-S#dbeafe<span class="w"> </span>-Dh
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">  </span><span class="c1"># Crameri lajolla perceptually uniform sequential palette for second invariant (0 to 60 nanostrain/yr)</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>makecpt<span class="w"> </span>-Clajolla<span class="w"> </span>-T0/60/5<span class="w"> </span>-Z<span class="w"> </span>-H<span class="w"> </span>&gt;<span class="w"> </span>strain.cpt
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>grdimage<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/strain/second_invariant_nstrain.nc"</span><span class="w"> </span>-Cstrain.cpt<span class="w"> </span>-Q<span class="w"> </span>-t15
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">  </span><span class="c1"># Re-overlay crisp coastlines, borders, and GEM active faults</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>coast<span class="w"> </span>-Dh<span class="w"> </span>-W1/0.55p,#0369a1<span class="w"> </span>-N1/0.65p,#334155,--
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/faults/iran_gem_reverse_thrust_unoriented.gmt"</span><span class="w"> </span>-W0.5p,#0f172a@50
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/faults/iran_gem_dextral.gmt"</span><span class="w"> </span>-W0.5p,#0f172a@50
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">  </span><span class="c1"># Principal strain-rate axes (blue = extension +, red = shortening -) via GMT velo -Sx</span>
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>velo<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/strain/principal_strain_axes_gmt.txt"</span><span class="w"> </span>-Sx0.015c<span class="w"> </span>-A0.12c+p0.7p<span class="w"> </span>-G#1d4ed8<span class="w"> </span>-W0.9p,#991b1b
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">  </span><span class="c1"># Mark actual GNSS station positions used in estimation</span>
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="w">  </span>awk<span class="w"> </span><span class="s1">'!/^#/{print $1, $2}'</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/gnss/west_asia_unr_midas_eu.velo"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>-Sc0.11c<span class="w"> </span>-Gwhite<span class="w"> </span>-W0.5p,#0f172a
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>colorbar<span class="w"> </span>-DJBC+w12.5c/0.35c+o0c/0.85c+h+e<span class="w"> </span>-Cstrain.cpt<span class="w"> </span>-Bxa10f5
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"تانسور نرخ کرنش افقی پوسته و محورهای اصلی کرنش (برآورد مستقل از GNSS پیوسته UNR)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">    </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.78c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 12.2"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"روش کمترین مربعات وزن‌دار گوسی (شعاع ۱۸۰ کیلومتر، مختصات متریک کروی) — نواحی با چگالی ایستگاهی ناکافی (W&lt;2.2) ماسک شده‌اند"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">    </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.22c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Estedad Medium 7.6"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#475569"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"نامتغیر دوم تانسور نرخ کرنش (نانوکرنش بر سال — nanostrain/yr) | قرمز: کوتاه‌شدگی، آبی: کشش"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="w">    </span>--anchor<span class="w"> </span>BC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>TC<span class="w"> </span>--offset<span class="w"> </span>0c/1.75c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Regular 8.8"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>end
-<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Generated </span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/fig07_iran_strain_rate_tensor.png"</span>
-</code></pre></div>
+<p>```bash</p>
+<h1 id="usrbinenv-bash">!/usr/bin/env bash<a class="headerlink" href="#usrbinenv-bash" title="Permanent link">&para;</a></h1>
+<h1 id="example-07-independently-computed-horizontal-crustal-strain-rate-tensor-unr-midas-gnss">Example 07: Independently Computed Horizontal Crustal Strain-Rate Tensor (UNR MIDAS GNSS)<a class="headerlink" href="#example-07-independently-computed-horizontal-crustal-strain-rate-tensor-unr-midas-gnss" title="Permanent link">&para;</a></h1>
+<p>set -euo pipefail</p>
+<p>GMT="<span class="arithmatex">\({GMT_BIN:-gmt}"
+SCRIPT_DIR="\)</span>(cd "<span BASH_SOURCE_0_ class="arithmatex">\((dirname "\)</span>")" &amp;&amp; pwd)"</p>
 </details>
+<p>REPO="<span class="arithmatex">\({GMT_FARSI_REPO:-\)</span>(cd "<span class="arithmatex">\({SCRIPT_DIR}/../.." &amp;&amp; pwd)}"
+    PROC="\)</span>{GMT_FARSI_DATA_DIR:-<span REPO class="arithmatex">\({HOME}/GMT-Farsi-Data}/processed"
+    FA="\)</span>/scripts/gmt_persian.py"
+    OUT="<span class="arithmatex">\({REPO}/docs/assets/figures"
+    mkdir -p "\)</span>OUT"
+    export GS_FONTPATH="${HOME}/.local/share/fonts/persian"</p>
+<div class="highlight"><pre><span></span><code>TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+cd "$TMP"
+
+"$GMT" begin "${OUT}/fig07_iran_strain_rate_tensor" png,pdf E300
+  "$GMT" set MAP_FRAME_TYPE fancy MAP_FRAME_WIDTH 0.11c FONT_ANNOT_PRIMARY 8.5p,Helvetica,black FORMAT_GEO_MAP dddF
+
+  # Background land/ocean basemap (masked regions with sparse GNSS remain neutral gray!)
+  "$GMT" coast -R38.0/64.0/23.0/43.0 -JM16c -Bxa4f2 -Bya4f2 -BWSne -G#e2e8f0 -S#dbeafe -Dh
+
+  # Crameri lajolla perceptually uniform sequential palette for second invariant (0 to 60 nanostrain/yr)
+  "$GMT" makecpt -Clajolla -T0/60/5 -Z -H &gt; strain.cpt
+  "$GMT" grdimage "${PROC}/strain/second_invariant_nstrain.nc" -Cstrain.cpt -Q -t15
+
+  # Re-overlay crisp coastlines, borders, and GEM active faults
+  "$GMT" coast -Dh -W1/0.55p,#0369a1 -N1/0.65p,#334155,--
+  "$GMT" plot "${PROC}/faults/iran_gem_reverse_thrust_unoriented.gmt" -W0.5p,#0f172a@50
+  "$GMT" plot "${PROC}/faults/iran_gem_dextral.gmt" -W0.5p,#0f172a@50
+
+  # Principal strain-rate axes (blue = extension +, red = shortening -) via GMT velo -Sx
+  "$GMT" velo "${PROC}/strain/principal_strain_axes_gmt.txt" -Sx0.015c -A0.12c+p0.7p -G#1d4ed8 -W0.9p,#991b1b
+
+  # Mark actual GNSS station positions used in estimation
+  awk '!/^#/{print $1, $2}' "${PROC}/gnss/west_asia_unr_midas_eu.velo" | "$GMT" plot -Sc0.11c -Gwhite -W0.5p,#0f172a
+
+  "$GMT" colorbar -DJBC+w12.5c/0.35c+o0c/0.85c+h+e -Cstrain.cpt -Bxa10f5
+
+  "$FA" place "تانسور نرخ کرنش افقی پوسته و محورهای اصلی کرنش (برآورد مستقل از GNSS پیوسته UNR)" \
+    --anchor TC --outside --justify BC --offset 0c/0.78c \
+    --font "Vazirmatn Bold 12.2" --color "#0f172a" --gmt "$GMT"
+  "$FA" place "روش کمترین مربعات وزن‌دار گوسی (شعاع ۱۸۰ کیلومتر، مختصات متریک کروی) — نواحی با چگالی ایستگاهی ناکافی (W&lt;2.2) ماسک شده‌اند" \
+    --anchor TC --outside --justify BC --offset 0c/0.22c \
+    --font "Estedad Medium 7.6" --color "#475569" --gmt "$GMT"
+  "$FA" place "نامتغیر دوم تانسور نرخ کرنش (نانوکرنش بر سال — nanostrain/yr) | قرمز: کوتاه‌شدگی، آبی: کشش" \
+    --anchor BC --outside --justify TC --offset 0c/1.75c \
+    --font "Vazirmatn Regular 8.8" --color "#0f172a" --gmt "$GMT"
+"$GMT" end
+echo "Generated ${OUT}/fig07_iran_strain_rate_tensor.png"
+```
+</code></pre></div>
 
 
 

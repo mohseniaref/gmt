@@ -3,8 +3,9 @@
 # Computes exact along-track mean, +-1sigma, min, and max across a 120-km corridor (50.85E..52.15E).
 set -euo pipefail
 
-GMT="${GMT_BIN:-/raid-manaslu/maref/Software/gmt/bin/gmt}"
-REPO="/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi"
+GMT="${GMT_BIN:-gmt}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="${GMT_FARSI_REPO:-$(cd "${SCRIPT_DIR}/../.." && pwd)}"
 FA="${REPO}/scripts/gmt_persian.py"
 OUT="${REPO}/docs/assets/figures"
 mkdir -p "$OUT"
@@ -17,7 +18,7 @@ cd "$TMP"
 "$GMT" grdcut @earth_relief_02m -R44/64/24.5/40.5 -Giran_dem.nc
 
 # Compute exact along-track N-S swath statistics (26.5N -> 38.0N across 50.85E..52.15E)
-/raid-manaslu/maref/Software/anaconda3/envs/sp/bin/python - <<'PY'
+python3 - <<'PY'
 import numpy as np, xarray as xr
 ds = xr.open_dataset("iran_dem.nc")
 zvar = [v for v in ds.data_vars][0]

@@ -2,8 +2,7 @@
 """
 Example 13: PyGMT + GMT 6.8.0 Persian-Labeled Regional Relief & Seismicity Map of NW Iran.
 Run with:
-  GMT_LIBRARY_PATH=/raid-manaslu/maref/Software/gmt/lib \
-  /raid-manaslu/maref/Software/anaconda3/envs/sp/bin/python \
+  python3 \
   examples/cartography/13_pygmt_nw_iran.py
 """
 
@@ -17,8 +16,8 @@ from pathlib import Path
 import pandas as pd
 import pygmt
 
-REPO = Path("/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi")
-PROC = Path(os.environ.get("GMT_FARSI_DATA", "/raid2-gpu2/maref/GMT-Farsi-Data")) / "processed"
+REPO = Path(__file__).resolve().parents[2]
+PROC = Path(os.environ.get("GMT_FARSI_DATA_DIR") or os.environ.get("GMT_FARSI_DATA") or str(Path.home() / "GMT-Farsi-Data")) / "processed"
 FA = REPO / "scripts" / "gmt_persian.py"
 OUT = REPO / "docs" / "assets" / "figures" / "fig13_pygmt_nw_iran.png"
 

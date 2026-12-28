@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-DATA_ROOT = Path(os.environ.get("GMT_FARSI_DATA", "/raid2-gpu2/maref/GMT-Farsi-Data"))
+DATA_ROOT = Path(os.environ.get("GMT_FARSI_DATA_DIR") or os.environ.get("GMT_FARSI_DATA") or str(Path.home() / "GMT-Farsi-Data"))
 PROC = DATA_ROOT / "processed"
 R_EARTH_M = 6_371_000.0
 

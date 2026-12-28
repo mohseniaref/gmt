@@ -2029,77 +2029,78 @@
 
 <details class="example">
 <summary>مشاهده و کپی کد کامل اسکریپت قابل اجرا (<code>05_iran_seismicity_usgs.sh</code>)</summary>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="ch">#!/usr/bin/env bash</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># Example 05: National Instrumental Seismicity Atlas of Iran (USGS ComCat 1970-2026, M &gt;= 4.0)</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nv">GMT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">GMT_BIN</span><span class="k">:-</span><span class="p">/raid-manaslu/maref/Software/gmt/bin/gmt</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nv">REPO</span><span class="o">=</span><span class="s2">"/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi"</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nv">PROC</span><span class="o">=</span><span class="s2">"/raid2-gpu2/maref/GMT-Farsi-Data/processed"</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nv">FA</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/scripts/gmt_persian.py"</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nv">OUT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/docs/assets/figures"</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GS_FONTPATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span><span class="s2">/.local/share/fonts/persian"</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nv">TMP</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">trap</span><span class="w"> </span><span class="s1">'rm -rf "$TMP"'</span><span class="w"> </span>EXIT
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$TMP</span><span class="s2">"</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="c1"># Prepare magnitude-scaled circle sizes in cm: 0.04 * 1.45^(M - 4)</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>awk<span class="w"> </span><span class="s1">'!/^#/{s=0.045 * exp(0.39*($4-4.0)); if(s&gt;0.42) s=0.42; print $1, $2, $3, s}'</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">  </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/earthquakes/usgs_iran_m4_depth_mag.txt"</span><span class="w"> </span>&gt;<span class="w"> </span>eq_m4.xyzc
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="c1"># Major historical/instrumental Iranian earthquakes (verified USGS coordinates &amp; magnitudes)</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>major_eqs.txt<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="s">62.053 28.107 2013</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="s">45.959 34.911 2017</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="s">49.409 36.957 1990</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="s">57.434 33.386 1978</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="s">58.311 29.004 2003</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="s">59.809 33.825 1997</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="s">EOF</span>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>begin<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/fig05_iran_seismicity_usgs"</span><span class="w"> </span>png,pdf<span class="w"> </span>E300
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>MAP_FRAME_TYPE<span class="w"> </span>fancy<span class="w"> </span>MAP_FRAME_WIDTH<span class="w"> </span><span class="m">0</span>.11c<span class="w"> </span>FONT_ANNOT_PRIMARY<span class="w"> </span><span class="m">8</span>.5p,Helvetica,black<span class="w"> </span>FORMAT_GEO_MAP<span class="w"> </span>dddF
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>grdimage<span class="w"> </span>@earth_relief_02m<span class="w"> </span>-R43.0/64.5/24.0/41.0<span class="w"> </span>-JM16c<span class="w"> </span>-Cgray<span class="w"> </span>-I+d+nt0.5<span class="w"> </span>-Bxa4f2<span class="w"> </span>-Bya4f2<span class="w"> </span>-BWSne
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>coast<span class="w"> </span>-Dh<span class="w"> </span>-S#e0f2fe<span class="w"> </span>-W1/0.45p,#0284c7<span class="w"> </span>-N1/0.6p,#64748b,--
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">  </span><span class="c1"># Subtle GEM fault traces beneath seismicity</span>
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/faults/iran_gem_reverse_thrust_unoriented.gmt"</span><span class="w"> </span>-W0.45p,#334155@40
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/faults/iran_gem_dextral.gmt"</span><span class="w"> </span>-W0.45p,#334155@40
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/faults/iran_gem_sinistral.gmt"</span><span class="w"> </span>-W0.45p,#334155@40
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>
-<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">  </span><span class="c1"># Perceptually uniform depth CPT (Crameri batlow reversed: shallow warm -&gt; deep dark)</span>
-<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>makecpt<span class="w"> </span>-Cbatlow<span class="w"> </span>-T0/100/5<span class="w"> </span>-I<span class="w"> </span>-Z<span class="w"> </span>-H<span class="w"> </span>&gt;<span class="w"> </span>depth.cpt
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>eq_m4.xyzc<span class="w"> </span>-Sc<span class="w"> </span>-Cdepth.cpt<span class="w"> </span>-W0.15p,#0f172a@50<span class="w"> </span>-t12
-<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>
-<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="w">  </span><span class="c1"># Highlight 6 landmark destructive earthquakes with gold stars</span>
-<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>major_eqs.txt<span class="w"> </span>-Sa0.42c<span class="w"> </span>-G#facc15<span class="w"> </span>-W0.7p,#0f172a
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>
-<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>colorbar<span class="w"> </span>-DJBC+w12.5c/0.35c+o0c/0.85c+h+e<span class="w"> </span>-Cdepth.cpt<span class="w"> </span>-Bxa20f10
-<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>
-<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"اطلس لرزه‌خیزی دستگاهی ایران و غرب آسیا (۱۹۷۰ تا ۲۰۲۶ — کاتالوگ USGS)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a><span class="w">    </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.78c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 13"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"تعداد ۹٬۲۷۰ زمین‌لرزه با بزرگای ۴ به بالا (۹۳ رویداد M≥6) | شیب گوتنبرگ–ریشتر: b = 1.13 (برای Mc = 4.5)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a><span class="w">    </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.22c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Estedad Medium 8"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#475569"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"عمق کانونی زمین‌لرزه (کیلومتر — یادآوری: عمق ۱۰ و ۳۳ کیلومتر در برخی رویدادهای دوردست ثابت شده است)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a><span class="w">    </span>--anchor<span class="w"> </span>BC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>TC<span class="w"> </span>--offset<span class="w"> </span>0c/1.75c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Regular 8.8"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a>
-<a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a><span class="w">  </span><span class="c1"># Landmark event labels</span>
-<a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"سرپل ذهاب ۱۳۹۶ (M7.3)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">45</span>.2<span class="w"> </span>--lat<span class="w"> </span><span class="m">33</span>.8<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 7.5"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#7f1d1d"</span><span class="w"> </span>--bg<span class="w"> </span><span class="s2">"#ffffffdd"</span><span class="w"> </span>--border<span class="w"> </span><span class="s2">"#dc2626"</span><span class="w"> </span>--border-width<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--pad-x<span class="w"> </span><span class="m">2</span>.5<span class="w"> </span>--pad-y<span class="w"> </span><span class="m">1</span>.5<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"منجیل–رودبار ۱۳۶۹ (M7.4)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">50</span>.8<span class="w"> </span>--lat<span class="w"> </span><span class="m">37</span>.8<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 7.5"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#7f1d1d"</span><span class="w"> </span>--bg<span class="w"> </span><span class="s2">"#ffffffdd"</span><span class="w"> </span>--border<span class="w"> </span><span class="s2">"#dc2626"</span><span class="w"> </span>--border-width<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--pad-x<span class="w"> </span><span class="m">2</span>.5<span class="w"> </span>--pad-y<span class="w"> </span><span class="m">1</span>.5<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"طبس ۱۳۵۷ (M7.4)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">55</span>.6<span class="w"> </span>--lat<span class="w"> </span><span class="m">33</span>.6<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 7.5"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#7f1d1d"</span><span class="w"> </span>--bg<span class="w"> </span><span class="s2">"#ffffffdd"</span><span class="w"> </span>--border<span class="w"> </span><span class="s2">"#dc2626"</span><span class="w"> </span>--border-width<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--pad-x<span class="w"> </span><span class="m">2</span>.5<span class="w"> </span>--pad-y<span class="w"> </span><span class="m">1</span>.5<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"بم ۱۳۸۲ (M6.6)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">57</span>.6<span class="w"> </span>--lat<span class="w"> </span><span class="m">28</span>.1<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 7.5"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#7f1d1d"</span><span class="w"> </span>--bg<span class="w"> </span><span class="s2">"#ffffffdd"</span><span class="w"> </span>--border<span class="w"> </span><span class="s2">"#dc2626"</span><span class="w"> </span>--border-width<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--pad-x<span class="w"> </span><span class="m">2</span>.5<span class="w"> </span>--pad-y<span class="w"> </span><span class="m">1</span>.5<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"زیرکوه ۱۳۷۶ (M7.3)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">61</span>.5<span class="w"> </span>--lat<span class="w"> </span><span class="m">34</span>.4<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 7.5"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#7f1d1d"</span><span class="w"> </span>--bg<span class="w"> </span><span class="s2">"#ffffffdd"</span><span class="w"> </span>--border<span class="w"> </span><span class="s2">"#dc2626"</span><span class="w"> </span>--border-width<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--pad-x<span class="w"> </span><span class="m">2</span>.5<span class="w"> </span>--pad-y<span class="w"> </span><span class="m">1</span>.5<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"سراوان ۱۳۹۲ (M7.7، عمق ۸۰km)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">61</span>.6<span class="w"> </span>--lat<span class="w"> </span><span class="m">26</span>.8<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 7.5"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#7f1d1d"</span><span class="w"> </span>--bg<span class="w"> </span><span class="s2">"#ffffffdd"</span><span class="w"> </span>--border<span class="w"> </span><span class="s2">"#dc2626"</span><span class="w"> </span>--border-width<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--pad-x<span class="w"> </span><span class="m">2</span>.5<span class="w"> </span>--pad-y<span class="w"> </span><span class="m">1</span>.5<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>end
-<a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Generated </span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/fig05_iran_seismicity_usgs.png"</span>
-</code></pre></div>
+<p>```bash</p>
+<h1 id="usrbinenv-bash">!/usr/bin/env bash<a class="headerlink" href="#usrbinenv-bash" title="Permanent link">&para;</a></h1>
+<h1 id="example-05-national-instrumental-seismicity-atlas-of-iran-usgs-comcat-1970-2026-m-40">Example 05: National Instrumental Seismicity Atlas of Iran (USGS ComCat 1970-2026, M &gt;= 4.0)<a class="headerlink" href="#example-05-national-instrumental-seismicity-atlas-of-iran-usgs-comcat-1970-2026-m-40" title="Permanent link">&para;</a></h1>
+<p>set -euo pipefail</p>
+<p>GMT="<span class="arithmatex">\({GMT_BIN:-gmt}"
+SCRIPT_DIR="\)</span>(cd "<span BASH_SOURCE_0_ class="arithmatex">\((dirname "\)</span>")" &amp;&amp; pwd)"</p>
 </details>
+<p>REPO="<span class="arithmatex">\({GMT_FARSI_REPO:-\)</span>(cd "<span class="arithmatex">\({SCRIPT_DIR}/../.." &amp;&amp; pwd)}"
+    PROC="\)</span>{GMT_FARSI_DATA_DIR:-<span REPO class="arithmatex">\({HOME}/GMT-Farsi-Data}/processed"
+    FA="\)</span>/scripts/gmt_persian.py"
+    OUT="<span class="arithmatex">\({REPO}/docs/assets/figures"
+    mkdir -p "\)</span>OUT"
+    export GS_FONTPATH="${HOME}/.local/share/fonts/persian"</p>
+<div class="highlight"><pre><span></span><code>TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+cd "$TMP"
+
+# Prepare magnitude-scaled circle sizes in cm: 0.04 * 1.45^(M - 4)
+awk '!/^#/{s=0.045 * exp(0.39*($4-4.0)); if(s&gt;0.42) s=0.42; print $1, $2, $3, s}' \
+  "${PROC}/earthquakes/usgs_iran_m4_depth_mag.txt" &gt; eq_m4.xyzc
+
+# Major historical/instrumental Iranian earthquakes (verified USGS coordinates &amp; magnitudes)
+cat &gt; major_eqs.txt &lt;&lt;'EOF'
+62.053 28.107 2013
+45.959 34.911 2017
+49.409 36.957 1990
+57.434 33.386 1978
+58.311 29.004 2003
+59.809 33.825 1997
+EOF
+
+"$GMT" begin "${OUT}/fig05_iran_seismicity_usgs" png,pdf E300
+  "$GMT" set MAP_FRAME_TYPE fancy MAP_FRAME_WIDTH 0.11c FONT_ANNOT_PRIMARY 8.5p,Helvetica,black FORMAT_GEO_MAP dddF
+
+  "$GMT" grdimage @earth_relief_02m -R43.0/64.5/24.0/41.0 -JM16c -Cgray -I+d+nt0.5 -Bxa4f2 -Bya4f2 -BWSne
+  "$GMT" coast -Dh -S#e0f2fe -W1/0.45p,#0284c7 -N1/0.6p,#64748b,--
+
+  # Subtle GEM fault traces beneath seismicity
+  "$GMT" plot "${PROC}/faults/iran_gem_reverse_thrust_unoriented.gmt" -W0.45p,#334155@40
+  "$GMT" plot "${PROC}/faults/iran_gem_dextral.gmt" -W0.45p,#334155@40
+  "$GMT" plot "${PROC}/faults/iran_gem_sinistral.gmt" -W0.45p,#334155@40
+
+  # Perceptually uniform depth CPT (Crameri batlow reversed: shallow warm -&gt; deep dark)
+  "$GMT" makecpt -Cbatlow -T0/100/5 -I -Z -H &gt; depth.cpt
+  "$GMT" plot eq_m4.xyzc -Sc -Cdepth.cpt -W0.15p,#0f172a@50 -t12
+
+  # Highlight 6 landmark destructive earthquakes with gold stars
+  "$GMT" plot major_eqs.txt -Sa0.42c -G#facc15 -W0.7p,#0f172a
+
+  "$GMT" colorbar -DJBC+w12.5c/0.35c+o0c/0.85c+h+e -Cdepth.cpt -Bxa20f10
+
+  "$FA" place "اطلس لرزه‌خیزی دستگاهی ایران و غرب آسیا (۱۹۷۰ تا ۲۰۲۶ — کاتالوگ USGS)" \
+    --anchor TC --outside --justify BC --offset 0c/0.78c \
+    --font "Vazirmatn Bold 13" --color "#0f172a" --gmt "$GMT"
+  "$FA" place "تعداد ۹٬۲۷۰ زمین‌لرزه با بزرگای ۴ به بالا (۹۳ رویداد M≥6) | شیب گوتنبرگ–ریشتر: b = 1.13 (برای Mc = 4.5)" \
+    --anchor TC --outside --justify BC --offset 0c/0.22c \
+    --font "Estedad Medium 8" --color "#475569" --gmt "$GMT"
+  "$FA" place "عمق کانونی زمین‌لرزه (کیلومتر — یادآوری: عمق ۱۰ و ۳۳ کیلومتر در برخی رویدادهای دوردست ثابت شده است)" \
+    --anchor BC --outside --justify TC --offset 0c/1.75c \
+    --font "Vazirmatn Regular 8.8" --color "#0f172a" --gmt "$GMT"
+
+  # Landmark event labels
+  "$FA" place "سرپل ذهاب ۱۳۹۶ (M7.3)" --lon 45.2 --lat 33.8 --font "Vazirmatn Bold 7.5" --color "#7f1d1d" --bg "#ffffffdd" --border "#dc2626" --border-width 0.5 --pad-x 2.5 --pad-y 1.5 --gmt "$GMT"
+  "$FA" place "منجیل–رودبار ۱۳۶۹ (M7.4)" --lon 50.8 --lat 37.8 --font "Vazirmatn Bold 7.5" --color "#7f1d1d" --bg "#ffffffdd" --border "#dc2626" --border-width 0.5 --pad-x 2.5 --pad-y 1.5 --gmt "$GMT"
+  "$FA" place "طبس ۱۳۵۷ (M7.4)" --lon 55.6 --lat 33.6 --font "Vazirmatn Bold 7.5" --color "#7f1d1d" --bg "#ffffffdd" --border "#dc2626" --border-width 0.5 --pad-x 2.5 --pad-y 1.5 --gmt "$GMT"
+  "$FA" place "بم ۱۳۸۲ (M6.6)" --lon 57.6 --lat 28.1 --font "Vazirmatn Bold 7.5" --color "#7f1d1d" --bg "#ffffffdd" --border "#dc2626" --border-width 0.5 --pad-x 2.5 --pad-y 1.5 --gmt "$GMT"
+  "$FA" place "زیرکوه ۱۳۷۶ (M7.3)" --lon 61.5 --lat 34.4 --font "Vazirmatn Bold 7.5" --color "#7f1d1d" --bg "#ffffffdd" --border "#dc2626" --border-width 0.5 --pad-x 2.5 --pad-y 1.5 --gmt "$GMT"
+  "$FA" place "سراوان ۱۳۹۲ (M7.7، عمق ۸۰km)" --lon 61.6 --lat 26.8 --font "Vazirmatn Bold 7.5" --color "#7f1d1d" --bg "#ffffffdd" --border "#dc2626" --border-width 0.5 --pad-x 2.5 --pad-y 1.5 --gmt "$GMT"
+"$GMT" end
+echo "Generated ${OUT}/fig05_iran_seismicity_usgs.png"
+```
+</code></pre></div>
 
 
 

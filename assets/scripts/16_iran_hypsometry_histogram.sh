@@ -3,8 +3,9 @@
 # Clean-room adaptation of GMT statistical cartography — pure Persian labels, verified layout.
 set -euo pipefail
 
-GMT="${GMT_BIN:-/raid-manaslu/maref/Software/gmt/bin/gmt}"
-REPO="/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi"
+GMT="${GMT_BIN:-gmt}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="${GMT_FARSI_REPO:-$(cd "${SCRIPT_DIR}/../.." && pwd)}"
 FA="${REPO}/scripts/gmt_persian.py"
 OUT="${REPO}/docs/assets/figures"
 mkdir -p "$OUT"

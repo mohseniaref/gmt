@@ -2034,81 +2034,82 @@
 
 <details class="example">
 <summary>مشاهده و کپی کد کامل اسکریپت قابل اجرا (<code>03_geological_fault_symbols.sh</code>)</summary>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="ch">#!/usr/bin/env bash</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Example 03: Standard FGDC/USGS Geological Fault Symbols in GMT 6.8</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Explicitly demonstrates vertex ordering &amp; hanging-wall teeth verification (-Sf+l+t vs reversed line).</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nv">GMT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">GMT_BIN</span><span class="k">:-</span><span class="p">/raid-manaslu/maref/Software/gmt/bin/gmt</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nv">REPO</span><span class="o">=</span><span class="s2">"/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi"</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nv">FA</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/scripts/gmt_persian.py"</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nv">OUT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/docs/assets/figures"</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GS_FONTPATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span><span class="s2">/.local/share/fonts/persian"</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nv">TMP</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nb">trap</span><span class="w"> </span><span class="s1">'rm -rf "$TMP"'</span><span class="w"> </span>EXIT
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$TMP</span><span class="s2">"</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>begin<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/fig03_geological_fault_symbols"</span><span class="w"> </span>png,pdf<span class="w"> </span>E300
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>basemap<span class="w"> </span>-R0/18/0/11.5<span class="w"> </span>-JX18c/11.5c<span class="w"> </span>-Bwesn+g#f8fafc<span class="w"> </span>--MAP_FRAME_PEN<span class="o">=</span><span class="m">0</span>.9p,#334155
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">  </span><span class="c1"># Subtle vertical separator between left symbol column (0..5.4) and right Persian legend column (5.6..17.6)</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"5.5 0.2\n5.5 11.3\n"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>-W0.5p,#cbd5e1,--
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
-<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">  </span><span class="c1"># Title &amp; Subtitle</span>
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"استاندارد نمادهای زمین‌شناسی گسل‌ها در GMT 6 (مبتنی بر کنوانسیون FGDC / USGS)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">    </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.55c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 12.5"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"آزمون ترتیب نقاط (Vertex Order) برای اطمینان از قرارگیری صحیح دندانه‌های راندگی روی فرادیواره (Hanging Wall)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">    </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.12c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Estedad Medium 8"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#475569"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>
-<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">  </span><span class="c1"># 1) Thrust / Reverse fault (West -&gt; East, teeth on LEFT = North hanging wall)</span>
-<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"0.7 10.3\n4.9 10.3\n"</span><span class="w"> </span>&gt;<span class="w"> </span>f1.xy
-<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>f1.xy<span class="w"> </span>-W1.5p,#b91c1c<span class="w"> </span>-Sf0.70c/0.17c+l+t<span class="w"> </span>-G#b91c1c
-<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"۱. راندگی / معکوس (ترتیب غرب→شرق، +l+t: فرادیواره در شمال)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">17</span>.5<span class="w"> </span>--lat<span class="w"> </span><span class="m">10</span>.3<span class="w"> </span>--justify<span class="w"> </span>MR<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Medium 8.2"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>
-<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="w">  </span><span class="c1"># 2) Same line REVERSED (East -&gt; West, +l+t flips teeth to SOUTH hanging wall!)</span>
-<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"4.9 8.9\n0.7 8.9\n"</span><span class="w"> </span>&gt;<span class="w"> </span>f2.xy
-<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>f2.xy<span class="w"> </span>-W1.5p,#dc2626<span class="w"> </span>-Sf0.70c/0.17c+l+t<span class="w"> </span>-G#dc2626
-<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"۲. آزمون وارونگی ترتیب نقاط (شرق→غرب): دندانه‌ها به جنوب می‌افتد!"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">17</span>.5<span class="w"> </span>--lat<span class="w"> </span><span class="m">8</span>.9<span class="w"> </span>--justify<span class="w"> </span>MR<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Medium 8.2"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#991b1b"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>
-<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="w">  </span><span class="c1"># 3) Normal fault (ticks/boxes on hanging wall side -Sf+r+b)</span>
-<a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"0.7 7.5\n4.9 7.5\n"</span><span class="w"> </span>&gt;<span class="w"> </span>f3.xy
-<a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>f3.xy<span class="w"> </span>-W1.5p,#7c3aed<span class="w"> </span>-Sf0.70c/0.13c+r+b<span class="w"> </span>-G#7c3aed
-<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"۳. گسل عادی (Normal) — مستطیل روی بلوک فروافتاده (-Sf+r+b)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">17</span>.5<span class="w"> </span>--lat<span class="w"> </span><span class="m">7</span>.5<span class="w"> </span>--justify<span class="w"> </span>MR<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Medium 8.2"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a>
-<a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a><span class="w">  </span><span class="c1"># 4) Right-lateral strike-slip (Dextral: opposing arrows)</span>
-<a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"0.7 6.1\n4.9 6.1\n"</span><span class="w"> </span>&gt;<span class="w"> </span>f4.xy
-<a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>f4.xy<span class="w"> </span>-W1.6p,#1d4ed8
-<a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"2.1 6.38 0 1.4c\n3.5 5.82 180 1.4c\n"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>-Sv0.22c+e+h0.5<span class="w"> </span>-G#1d4ed8<span class="w"> </span>-W1.0p,#1d4ed8
-<a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"۴. گسل امتدادلغز راست‌بر (Dextral — مثال: شمال تبریز، جوان اصلی)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">17</span>.5<span class="w"> </span>--lat<span class="w"> </span><span class="m">6</span>.1<span class="w"> </span>--justify<span class="w"> </span>MR<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Medium 8.2"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a>
-<a id="__codelineno-1-52" name="__codelineno-1-52" href="#__codelineno-1-52"></a><span class="w">  </span><span class="c1"># 5) Left-lateral strike-slip (Sinistral)</span>
-<a id="__codelineno-1-53" name="__codelineno-1-53" href="#__codelineno-1-53"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"0.7 4.7\n4.9 4.7\n"</span><span class="w"> </span>&gt;<span class="w"> </span>f5.xy
-<a id="__codelineno-1-54" name="__codelineno-1-54" href="#__codelineno-1-54"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>f5.xy<span class="w"> </span>-W1.6p,#047857
-<a id="__codelineno-1-55" name="__codelineno-1-55" href="#__codelineno-1-55"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"3.5 4.98 180 1.4c\n2.1 4.42 0 1.4c\n"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>-Sv0.22c+e+h0.5<span class="w"> </span>-G#047857<span class="w"> </span>-W1.0p,#047857
-<a id="__codelineno-1-56" name="__codelineno-1-56" href="#__codelineno-1-56"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"۵. گسل امتدادلغز چپ‌بر (Sinistral — مثال: گسل درونه و دشت بیاض)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">17</span>.5<span class="w"> </span>--lat<span class="w"> </span><span class="m">4</span>.7<span class="w"> </span>--justify<span class="w"> </span>MR<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Medium 8.2"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-57" name="__codelineno-1-57" href="#__codelineno-1-57"></a>
-<a id="__codelineno-1-58" name="__codelineno-1-58" href="#__codelineno-1-58"></a><span class="w">  </span><span class="c1"># 6) Inferred / Approximate fault (dashed)</span>
-<a id="__codelineno-1-59" name="__codelineno-1-59" href="#__codelineno-1-59"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"0.7 3.3\n4.9 3.3\n"</span><span class="w"> </span>&gt;<span class="w"> </span>f6.xy
-<a id="__codelineno-1-60" name="__codelineno-1-60" href="#__codelineno-1-60"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>f6.xy<span class="w"> </span>-W1.4p,#475569,6p_4p
-<a id="__codelineno-1-61" name="__codelineno-1-61" href="#__codelineno-1-61"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"۶. گسل استنباطی / تقریبی (Inferred — خط‌چین بلند)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">17</span>.5<span class="w"> </span>--lat<span class="w"> </span><span class="m">3</span>.3<span class="w"> </span>--justify<span class="w"> </span>MR<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Medium 8.2"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-62" name="__codelineno-1-62" href="#__codelineno-1-62"></a>
-<a id="__codelineno-1-63" name="__codelineno-1-63" href="#__codelineno-1-63"></a><span class="w">  </span><span class="c1"># 7) Concealed / Blind fault (dotted)</span>
-<a id="__codelineno-1-64" name="__codelineno-1-64" href="#__codelineno-1-64"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"0.7 1.9\n4.9 1.9\n"</span><span class="w"> </span>&gt;<span class="w"> </span>f7.xy
-<a id="__codelineno-1-65" name="__codelineno-1-65" href="#__codelineno-1-65"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>f7.xy<span class="w"> </span>-W1.5p,#64748b,2p_3p
-<a id="__codelineno-1-66" name="__codelineno-1-66" href="#__codelineno-1-66"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"۷. گسل پنهان / کور (Blind / Concealed — نقطه‌چین)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">17</span>.5<span class="w"> </span>--lat<span class="w"> </span><span class="m">1</span>.9<span class="w"> </span>--justify<span class="w"> </span>MR<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Medium 8.2"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-67" name="__codelineno-1-67" href="#__codelineno-1-67"></a>
-<a id="__codelineno-1-68" name="__codelineno-1-68" href="#__codelineno-1-68"></a><span class="w">  </span><span class="c1"># 8) Subduction trench (Makran style teeth on upper plate)</span>
-<a id="__codelineno-1-69" name="__codelineno-1-69" href="#__codelineno-1-69"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"0.7 0.75\n4.9 0.75\n"</span><span class="w"> </span>&gt;<span class="w"> </span>f8.xy
-<a id="__codelineno-1-70" name="__codelineno-1-70" href="#__codelineno-1-70"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span>f8.xy<span class="w"> </span>-W1.7p,#0f172a<span class="w"> </span>-Sf0.75c/0.20c+l+t<span class="w"> </span>-G#0f172a
-<a id="__codelineno-1-71" name="__codelineno-1-71" href="#__codelineno-1-71"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"۸. گودال فرورانش (Subduction Front — دندانه‌ها روی صفحه فرارانده)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">17</span>.5<span class="w"> </span>--lat<span class="w"> </span><span class="m">0</span>.75<span class="w"> </span>--justify<span class="w"> </span>MR<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Medium 8.2"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-72" name="__codelineno-1-72" href="#__codelineno-1-72"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>end
-<a id="__codelineno-1-73" name="__codelineno-1-73" href="#__codelineno-1-73"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Generated </span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/fig03_geological_fault_symbols.png"</span>
-</code></pre></div>
+<p>```bash</p>
+<h1 id="usrbinenv-bash">!/usr/bin/env bash<a class="headerlink" href="#usrbinenv-bash" title="Permanent link">&para;</a></h1>
+<h1 id="example-03-standard-fgdcusgs-geological-fault-symbols-in-gmt-68">Example 03: Standard FGDC/USGS Geological Fault Symbols in GMT 6.8<a class="headerlink" href="#example-03-standard-fgdcusgs-geological-fault-symbols-in-gmt-68" title="Permanent link">&para;</a></h1>
+<h1 id="explicitly-demonstrates-vertex-ordering-hanging-wall-teeth-verification-sflt-vs-reversed-line">Explicitly demonstrates vertex ordering &amp; hanging-wall teeth verification (-Sf+l+t vs reversed line).<a class="headerlink" href="#explicitly-demonstrates-vertex-ordering-hanging-wall-teeth-verification-sflt-vs-reversed-line" title="Permanent link">&para;</a></h1>
+<p>set -euo pipefail</p>
+<p>GMT="<span class="arithmatex">\({GMT_BIN:-gmt}"
+SCRIPT_DIR="\)</span>(cd "<span BASH_SOURCE_0_ class="arithmatex">\((dirname "\)</span>")" &amp;&amp; pwd)"</p>
 </details>
+<p>REPO="<span class="arithmatex">\({GMT_FARSI_REPO:-\)</span>(cd "<span REPO class="arithmatex">\({SCRIPT_DIR}/../.." &amp;&amp; pwd)}"
+    FA="\)</span>/scripts/gmt_persian.py"
+    OUT="<span class="arithmatex">\({REPO}/docs/assets/figures"
+    mkdir -p "\)</span>OUT"
+    export GS_FONTPATH="${HOME}/.local/share/fonts/persian"</p>
+<div class="highlight"><pre><span></span><code>TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+cd "$TMP"
+
+"$GMT" begin "${OUT}/fig03_geological_fault_symbols" png,pdf E300
+  "$GMT" basemap -R0/18/0/11.5 -JX18c/11.5c -Bwesn+g#f8fafc --MAP_FRAME_PEN=0.9p,#334155
+
+  # Subtle vertical separator between left symbol column (0..5.4) and right Persian legend column (5.6..17.6)
+  printf "5.5 0.2\n5.5 11.3\n" | "$GMT" plot -W0.5p,#cbd5e1,--
+
+  # Title &amp; Subtitle
+  "$FA" place "استاندارد نمادهای زمین‌شناسی گسل‌ها در GMT 6 (مبتنی بر کنوانسیون FGDC / USGS)" \
+    --anchor TC --outside --justify BC --offset 0c/0.55c \
+    --font "Vazirmatn Bold 12.5" --color "#0f172a" --gmt "$GMT"
+  "$FA" place "آزمون ترتیب نقاط (Vertex Order) برای اطمینان از قرارگیری صحیح دندانه‌های راندگی روی فرادیواره (Hanging Wall)" \
+    --anchor TC --outside --justify BC --offset 0c/0.12c \
+    --font "Estedad Medium 8" --color "#475569" --gmt "$GMT"
+
+  # 1) Thrust / Reverse fault (West -&gt; East, teeth on LEFT = North hanging wall)
+  printf "0.7 10.3\n4.9 10.3\n" &gt; f1.xy
+  "$GMT" plot f1.xy -W1.5p,#b91c1c -Sf0.70c/0.17c+l+t -G#b91c1c
+  "$FA" place "۱. راندگی / معکوس (ترتیب غرب→شرق، +l+t: فرادیواره در شمال)" --lon 17.5 --lat 10.3 --justify MR --font "Vazirmatn Medium 8.2" --color "#0f172a" --gmt "$GMT"
+
+  # 2) Same line REVERSED (East -&gt; West, +l+t flips teeth to SOUTH hanging wall!)
+  printf "4.9 8.9\n0.7 8.9\n" &gt; f2.xy
+  "$GMT" plot f2.xy -W1.5p,#dc2626 -Sf0.70c/0.17c+l+t -G#dc2626
+  "$FA" place "۲. آزمون وارونگی ترتیب نقاط (شرق→غرب): دندانه‌ها به جنوب می‌افتد!" --lon 17.5 --lat 8.9 --justify MR --font "Vazirmatn Medium 8.2" --color "#991b1b" --gmt "$GMT"
+
+  # 3) Normal fault (ticks/boxes on hanging wall side -Sf+r+b)
+  printf "0.7 7.5\n4.9 7.5\n" &gt; f3.xy
+  "$GMT" plot f3.xy -W1.5p,#7c3aed -Sf0.70c/0.13c+r+b -G#7c3aed
+  "$FA" place "۳. گسل عادی (Normal) — مستطیل روی بلوک فروافتاده (-Sf+r+b)" --lon 17.5 --lat 7.5 --justify MR --font "Vazirmatn Medium 8.2" --color "#0f172a" --gmt "$GMT"
+
+  # 4) Right-lateral strike-slip (Dextral: opposing arrows)
+  printf "0.7 6.1\n4.9 6.1\n" &gt; f4.xy
+  "$GMT" plot f4.xy -W1.6p,#1d4ed8
+  printf "2.1 6.38 0 1.4c\n3.5 5.82 180 1.4c\n" | "$GMT" plot -Sv0.22c+e+h0.5 -G#1d4ed8 -W1.0p,#1d4ed8
+  "$FA" place "۴. گسل امتدادلغز راست‌بر (Dextral — مثال: شمال تبریز، جوان اصلی)" --lon 17.5 --lat 6.1 --justify MR --font "Vazirmatn Medium 8.2" --color "#0f172a" --gmt "$GMT"
+
+  # 5) Left-lateral strike-slip (Sinistral)
+  printf "0.7 4.7\n4.9 4.7\n" &gt; f5.xy
+  "$GMT" plot f5.xy -W1.6p,#047857
+  printf "3.5 4.98 180 1.4c\n2.1 4.42 0 1.4c\n" | "$GMT" plot -Sv0.22c+e+h0.5 -G#047857 -W1.0p,#047857
+  "$FA" place "۵. گسل امتدادلغز چپ‌بر (Sinistral — مثال: گسل درونه و دشت بیاض)" --lon 17.5 --lat 4.7 --justify MR --font "Vazirmatn Medium 8.2" --color "#0f172a" --gmt "$GMT"
+
+  # 6) Inferred / Approximate fault (dashed)
+  printf "0.7 3.3\n4.9 3.3\n" &gt; f6.xy
+  "$GMT" plot f6.xy -W1.4p,#475569,6p_4p
+  "$FA" place "۶. گسل استنباطی / تقریبی (Inferred — خط‌چین بلند)" --lon 17.5 --lat 3.3 --justify MR --font "Vazirmatn Medium 8.2" --color "#0f172a" --gmt "$GMT"
+
+  # 7) Concealed / Blind fault (dotted)
+  printf "0.7 1.9\n4.9 1.9\n" &gt; f7.xy
+  "$GMT" plot f7.xy -W1.5p,#64748b,2p_3p
+  "$FA" place "۷. گسل پنهان / کور (Blind / Concealed — نقطه‌چین)" --lon 17.5 --lat 1.9 --justify MR --font "Vazirmatn Medium 8.2" --color "#0f172a" --gmt "$GMT"
+
+  # 8) Subduction trench (Makran style teeth on upper plate)
+  printf "0.7 0.75\n4.9 0.75\n" &gt; f8.xy
+  "$GMT" plot f8.xy -W1.7p,#0f172a -Sf0.75c/0.20c+l+t -G#0f172a
+  "$FA" place "۸. گودال فرورانش (Subduction Front — دندانه‌ها روی صفحه فرارانده)" --lon 17.5 --lat 0.75 --justify MR --font "Vazirmatn Medium 8.2" --color "#0f172a" --gmt "$GMT"
+"$GMT" end
+echo "Generated ${OUT}/fig03_geological_fault_symbols.png"
+```
+</code></pre></div>
 
 
 

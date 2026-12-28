@@ -2031,69 +2031,70 @@
 
 <details class="example">
 <summary>مشاهده و کپی کد کامل اسکریپت قابل اجرا (<code>06_iran_gnss_velocities_unr.sh</code>)</summary>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="ch">#!/usr/bin/env bash</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Example 06: Continuous GNSS Velocity Field (UNR MIDAS Eurasia-Fixed) &amp; Arabia-Eurasia Euler Pole</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nv">GMT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">GMT_BIN</span><span class="k">:-</span><span class="p">/raid-manaslu/maref/Software/gmt/bin/gmt</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nv">REPO</span><span class="o">=</span><span class="s2">"/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi"</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nv">PROC</span><span class="o">=</span><span class="s2">"/raid2-gpu2/maref/GMT-Farsi-Data/processed"</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nv">FA</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/scripts/gmt_persian.py"</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nv">OUT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/docs/assets/figures"</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GS_FONTPATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span><span class="s2">/.local/share/fonts/persian"</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nv">TMP</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nb">trap</span><span class="w"> </span><span class="s1">'rm -rf "$TMP"'</span><span class="w"> </span>EXIT
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$TMP</span><span class="s2">"</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>legend_gnss.json<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="s">[</span>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="s">  {"label": "سرعت ایستگاه GNSS (چارچوب ثابت اوراسیا، UNR MIDAS)", "type": "line", "color": "#dc2626", "width": 1.8},</span>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="s">  {"label": "مدل حرکت صلب صفحه عربستان (قطب اویلر مستقل)", "type": "line", "color": "#0284c7", "width": 1.6},</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="s">  {"label": "گسل‌های فعال اصلی (پایگاه GEM)", "type": "line", "color": "#475569", "width": 0.9}</span>
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="s">]</span>
-<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="s">EOF</span>
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>
-<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>begin<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/fig06_iran_gnss_velocities_unr"</span><span class="w"> </span>png,pdf<span class="w"> </span>E300
-<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>MAP_FRAME_TYPE<span class="w"> </span>fancy<span class="w"> </span>MAP_FRAME_WIDTH<span class="w"> </span><span class="m">0</span>.11c<span class="w"> </span>FONT_ANNOT_PRIMARY<span class="w"> </span><span class="m">8</span>.5p,Helvetica,black<span class="w"> </span>FORMAT_GEO_MAP<span class="w"> </span>dddF
-<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>
-<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>grdimage<span class="w"> </span>@earth_relief_02m<span class="w"> </span>-R37.5/64.5/22.5/43.0<span class="w"> </span>-JM16c<span class="w"> </span>-Cgray<span class="w"> </span>-I+d+nt0.5<span class="w"> </span>-Bxa4f2<span class="w"> </span>-Bya4f2<span class="w"> </span>-BWSne
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>coast<span class="w"> </span>-Dh<span class="w"> </span>-S#e0f2fe<span class="w"> </span>-W1/0.45p,#0369a1<span class="w"> </span>-N1/0.6p,#64748b,--
-<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>
-<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">  </span><span class="c1"># Subtle GEM faults</span>
-<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/faults/iran_gem_reverse_thrust_unoriented.gmt"</span><span class="w"> </span>-W0.45p,#64748b@45
-<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/faults/iran_gem_dextral.gmt"</span><span class="w"> </span>-W0.45p,#64748b@45
-<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/faults/iran_gem_sinistral.gmt"</span><span class="w"> </span>-W0.45p,#64748b@45
-<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>
-<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="w">  </span><span class="c1"># Predicted rigid Arabia-Eurasia plate motion vectors (blue, subtle)</span>
-<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>velo<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/strain/arabia_euler_predicted.velo"</span><span class="w"> </span>-Se0.075c/0.95/0<span class="w"> </span>-A0.14c+e+p0.6p,#0284c7@35<span class="w"> </span>-G#0284c7@35<span class="w"> </span>-W0.6p,#0284c7@35
-<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>
-<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="w">  </span><span class="c1"># Real observed UNR MIDAS Eurasia-fixed GNSS velocities + 95% confidence ellipses</span>
-<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>velo<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/gnss/west_asia_unr_midas_eu.velo"</span><span class="w"> </span>-Se0.075c/0.95/0<span class="w"> </span>-A0.16c+e+p0.7p,#b91c1c<span class="w"> </span>-G#dc2626<span class="w"> </span>-W0.75p,#991b1b<span class="w"> </span>-E#fca5a5@45
-<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a>
-<a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="w">  </span><span class="c1"># Scale vector inside bottom-right box (20 mm/yr with 1 mm/yr 95% ellipse)</span>
-<a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"59.8 24.1 20.0 0.0 1.0 1.0 0.0\n"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>velo<span class="w"> </span>-Se0.075c/0.95/0<span class="w"> </span>-A0.18c+e+p0.8p,#0f172a<span class="w"> </span>-G#dc2626<span class="w"> </span>-W0.9p,#0f172a<span class="w"> </span>-E#fca5a5@30
-<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"مقیاس: ۲۰ mm/yr (بیضی ۹۵٪)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">60</span>.8<span class="w"> </span>--lat<span class="w"> </span><span class="m">23</span>.4<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 7.8"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--bg<span class="w"> </span><span class="s2">"#ffffffdd"</span><span class="w"> </span>--border<span class="w"> </span><span class="s2">"#334155"</span><span class="w"> </span>--border-width<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--pad-x<span class="w"> </span><span class="m">3</span><span class="w"> </span>--pad-y<span class="w"> </span><span class="m">1</span>.5<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a>
-<a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"میدان سرعت پیوسته GNSS در فلات ایران و غرب آسیا (UNR MIDAS — چارچوب ثابت اوراسیا)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a><span class="w">    </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.78c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 12.5"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"۱۴۲ ایستگاه پیوسته (بازه ≥۲.۵ سال، بیضی اطمینان ۹۵٪) | قطب اویلر مستقل عربستان–اوراسیا: عرض 26.97°N، طول 9.33°E (ω = 0.345°/Myr)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a><span class="w">    </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.22c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Estedad Medium 7.6"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#475569"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-52" name="__codelineno-1-52" href="#__codelineno-1-52"></a>
-<a id="__codelineno-1-53" name="__codelineno-1-53" href="#__codelineno-1-53"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"همگرایی صفحه عربستان (~۲۲ mm/yr)"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">49</span>.0<span class="w"> </span>--lat<span class="w"> </span><span class="m">25</span>.0<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 8.5"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0369a1"</span><span class="w"> </span>--halo-color<span class="w"> </span>white<span class="w"> </span>--halo-width<span class="w"> </span><span class="m">2</span>.2<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-54" name="__codelineno-1-54" href="#__codelineno-1-54"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"خروج غرب‌سوی آناتولی"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">39</span>.8<span class="w"> </span>--lat<span class="w"> </span><span class="m">39</span>.2<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 8"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#991b1b"</span><span class="w"> </span>--halo-color<span class="w"> </span>white<span class="w"> </span>--halo-width<span class="w"> </span><span class="m">2</span>.2<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-55" name="__codelineno-1-55" href="#__codelineno-1-55"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"قفقاز"</span><span class="w"> </span>--lon<span class="w"> </span><span class="m">44</span>.8<span class="w"> </span>--lat<span class="w"> </span><span class="m">41</span>.8<span class="w"> </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 8"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--halo-color<span class="w"> </span>white<span class="w"> </span>--halo-width<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-56" name="__codelineno-1-56" href="#__codelineno-1-56"></a>
-<a id="__codelineno-1-57" name="__codelineno-1-57" href="#__codelineno-1-57"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>legend<span class="w"> </span>--spec<span class="w"> </span>legend_gnss.json<span class="w"> </span>--title<span class="w"> </span><span class="s2">"راهنمای بردارهای ژئودتیکی"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-58" name="__codelineno-1-58" href="#__codelineno-1-58"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Estedad Regular 7.3"</span><span class="w"> </span>--title-font<span class="w"> </span><span class="s2">"Vazirmatn Bold 8.2"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-59" name="__codelineno-1-59" href="#__codelineno-1-59"></a><span class="w">    </span>--place<span class="w"> </span>--anchor<span class="w"> </span>BL<span class="w"> </span>--justify<span class="w"> </span>BL<span class="w"> </span>--offset<span class="w"> </span><span class="m">0</span>.2c/0.2c<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-60" name="__codelineno-1-60" href="#__codelineno-1-60"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>end
-<a id="__codelineno-1-61" name="__codelineno-1-61" href="#__codelineno-1-61"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Generated </span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/fig06_iran_gnss_velocities_unr.png"</span>
-</code></pre></div>
+<p>```bash</p>
+<h1 id="usrbinenv-bash">!/usr/bin/env bash<a class="headerlink" href="#usrbinenv-bash" title="Permanent link">&para;</a></h1>
+<h1 id="example-06-continuous-gnss-velocity-field-unr-midas-eurasia-fixed-arabia-eurasia-euler-pole">Example 06: Continuous GNSS Velocity Field (UNR MIDAS Eurasia-Fixed) &amp; Arabia-Eurasia Euler Pole<a class="headerlink" href="#example-06-continuous-gnss-velocity-field-unr-midas-eurasia-fixed-arabia-eurasia-euler-pole" title="Permanent link">&para;</a></h1>
+<p>set -euo pipefail</p>
+<p>GMT="<span class="arithmatex">\({GMT_BIN:-gmt}"
+SCRIPT_DIR="\)</span>(cd "<span BASH_SOURCE_0_ class="arithmatex">\((dirname "\)</span>")" &amp;&amp; pwd)"</p>
 </details>
+<p>REPO="<span class="arithmatex">\({GMT_FARSI_REPO:-\)</span>(cd "<span class="arithmatex">\({SCRIPT_DIR}/../.." &amp;&amp; pwd)}"
+    PROC="\)</span>{GMT_FARSI_DATA_DIR:-<span REPO class="arithmatex">\({HOME}/GMT-Farsi-Data}/processed"
+    FA="\)</span>/scripts/gmt_persian.py"
+    OUT="<span class="arithmatex">\({REPO}/docs/assets/figures"
+    mkdir -p "\)</span>OUT"
+    export GS_FONTPATH="${HOME}/.local/share/fonts/persian"</p>
+<div class="highlight"><pre><span></span><code>TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+cd "$TMP"
+
+cat &gt; legend_gnss.json &lt;&lt;'EOF'
+[
+  {"label": "سرعت ایستگاه GNSS (چارچوب ثابت اوراسیا، UNR MIDAS)", "type": "line", "color": "#dc2626", "width": 1.8},
+  {"label": "مدل حرکت صلب صفحه عربستان (قطب اویلر مستقل)", "type": "line", "color": "#0284c7", "width": 1.6},
+  {"label": "گسل‌های فعال اصلی (پایگاه GEM)", "type": "line", "color": "#475569", "width": 0.9}
+]
+EOF
+
+"$GMT" begin "${OUT}/fig06_iran_gnss_velocities_unr" png,pdf E300
+  "$GMT" set MAP_FRAME_TYPE fancy MAP_FRAME_WIDTH 0.11c FONT_ANNOT_PRIMARY 8.5p,Helvetica,black FORMAT_GEO_MAP dddF
+
+  "$GMT" grdimage @earth_relief_02m -R37.5/64.5/22.5/43.0 -JM16c -Cgray -I+d+nt0.5 -Bxa4f2 -Bya4f2 -BWSne
+  "$GMT" coast -Dh -S#e0f2fe -W1/0.45p,#0369a1 -N1/0.6p,#64748b,--
+
+  # Subtle GEM faults
+  "$GMT" plot "${PROC}/faults/iran_gem_reverse_thrust_unoriented.gmt" -W0.45p,#64748b@45
+  "$GMT" plot "${PROC}/faults/iran_gem_dextral.gmt" -W0.45p,#64748b@45
+  "$GMT" plot "${PROC}/faults/iran_gem_sinistral.gmt" -W0.45p,#64748b@45
+
+  # Predicted rigid Arabia-Eurasia plate motion vectors (blue, subtle)
+  "$GMT" velo "${PROC}/strain/arabia_euler_predicted.velo" -Se0.075c/0.95/0 -A0.14c+e+p0.6p,#0284c7@35 -G#0284c7@35 -W0.6p,#0284c7@35
+
+  # Real observed UNR MIDAS Eurasia-fixed GNSS velocities + 95% confidence ellipses
+  "$GMT" velo "${PROC}/gnss/west_asia_unr_midas_eu.velo" -Se0.075c/0.95/0 -A0.16c+e+p0.7p,#b91c1c -G#dc2626 -W0.75p,#991b1b -E#fca5a5@45
+
+  # Scale vector inside bottom-right box (20 mm/yr with 1 mm/yr 95% ellipse)
+  printf "59.8 24.1 20.0 0.0 1.0 1.0 0.0\n" | "$GMT" velo -Se0.075c/0.95/0 -A0.18c+e+p0.8p,#0f172a -G#dc2626 -W0.9p,#0f172a -E#fca5a5@30
+  "$FA" place "مقیاس: ۲۰ mm/yr (بیضی ۹۵٪)" --lon 60.8 --lat 23.4 --font "Vazirmatn Bold 7.8" --color "#0f172a" --bg "#ffffffdd" --border "#334155" --border-width 0.5 --pad-x 3 --pad-y 1.5 --gmt "$GMT"
+
+  "$FA" place "میدان سرعت پیوسته GNSS در فلات ایران و غرب آسیا (UNR MIDAS — چارچوب ثابت اوراسیا)" \
+    --anchor TC --outside --justify BC --offset 0c/0.78c \
+    --font "Vazirmatn Bold 12.5" --color "#0f172a" --gmt "$GMT"
+  "$FA" place "۱۴۲ ایستگاه پیوسته (بازه ≥۲.۵ سال، بیضی اطمینان ۹۵٪) | قطب اویلر مستقل عربستان–اوراسیا: عرض 26.97°N، طول 9.33°E (ω = 0.345°/Myr)" \
+    --anchor TC --outside --justify BC --offset 0c/0.22c \
+    --font "Estedad Medium 7.6" --color "#475569" --gmt "$GMT"
+
+  "$FA" place "همگرایی صفحه عربستان (~۲۲ mm/yr)" --lon 49.0 --lat 25.0 --font "Vazirmatn Bold 8.5" --color "#0369a1" --halo-color white --halo-width 2.2 --gmt "$GMT"
+  "$FA" place "خروج غرب‌سوی آناتولی" --lon 39.8 --lat 39.2 --font "Vazirmatn Bold 8" --color "#991b1b" --halo-color white --halo-width 2.2 --gmt "$GMT"
+  "$FA" place "قفقاز" --lon 44.8 --lat 41.8 --font "Vazirmatn Bold 8" --color "#0f172a" --halo-color white --halo-width 2.0 --gmt "$GMT"
+
+  "$FA" legend --spec legend_gnss.json --title "راهنمای بردارهای ژئودتیکی" \
+    --font "Estedad Regular 7.3" --title-font "Vazirmatn Bold 8.2" \
+    --place --anchor BL --justify BL --offset 0.2c/0.2c --gmt "$GMT"
+"$GMT" end
+echo "Generated ${OUT}/fig06_iran_gnss_velocities_unr.png"
+```
+</code></pre></div>
 
 
 

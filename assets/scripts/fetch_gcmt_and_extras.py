@@ -15,9 +15,9 @@ import os
 import urllib.request
 from pathlib import Path
 
-DATA_ROOT = Path(os.environ.get("GMT_FARSI_DATA", "/raid2-gpu2/maref/GMT-Farsi-Data"))
+DATA_ROOT = Path(os.environ.get("GMT_FARSI_DATA_DIR") or os.environ.get("GMT_FARSI_DATA") or str(Path.home() / "GMT-Farsi-Data"))
 PROC = DATA_ROOT / "processed"
-REPO = Path("/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi")
+REPO = Path(__file__).resolve().parents[1]
 
 
 def fetch_focal_mechanisms() -> dict:

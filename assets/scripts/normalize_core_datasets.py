@@ -2,7 +2,7 @@
 """
 Normalize verified real datasets (GEM Global Active Faults, USGS Earthquakes,
 UNR MIDAS Eurasia-fixed GNSS) into GMT-ready and schema-validated products
-under /raid2-gpu2/maref/GMT-Farsi-Data/processed/ and lightweight summaries in GMT-Farsi/.
+under $GMT_FARSI_DATA_DIR/processed/ and lightweight summaries in GMT-Farsi/.
 
 Strict scientific integrity rules:
 - Never fabricate missing fault kinematics, slip rates, dip directions, or GNSS covariances.
@@ -23,9 +23,9 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-DATA_ROOT = Path(os.environ.get("GMT_FARSI_DATA", "/raid2-gpu2/maref/GMT-Farsi-Data"))
+DATA_ROOT = Path(os.environ.get("GMT_FARSI_DATA_DIR") or os.environ.get("GMT_FARSI_DATA") or str(Path.home() / "GMT-Farsi-Data"))
 PROC = DATA_ROOT / "processed"
-REPO = Path("/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi")
+REPO = Path(__file__).resolve().parents[1]
 
 # Known authoritative Persian names for major Iranian fault systems (only exact known mappings)
 KNOWN_FAULT_FA = {

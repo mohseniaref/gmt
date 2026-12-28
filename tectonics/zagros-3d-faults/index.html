@@ -2034,74 +2034,75 @@
 
 <details class="example">
 <summary>مشاهده و کپی کد کامل اسکریپت قابل اجرا (<code>04_zagros_3d_terrain_faults.sh</code>)</summary>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="ch">#!/usr/bin/env bash</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Example 04: 3D Zagros Terrain &amp; Draped Real GEM Active Faults</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Inspired by GMT-China ex029 concept, independently implemented for the Zagros</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Fold-and-Thrust Belt using @earth_relief_01m, grdtrack, grdview, and plot3d.</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nv">GMT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">GMT_BIN</span><span class="k">:-</span><span class="p">/raid-manaslu/maref/Software/gmt/bin/gmt</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nv">REPO</span><span class="o">=</span><span class="s2">"/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi"</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nv">PROC</span><span class="o">=</span><span class="s2">"/raid2-gpu2/maref/GMT-Farsi-Data/processed"</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nv">FA</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/scripts/gmt_persian.py"</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="nv">OUT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/docs/assets/figures"</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GS_FONTPATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span><span class="s2">/.local/share/fonts/persian"</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nv">TMP</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="nb">trap</span><span class="w"> </span><span class="s1">'rm -rf "$TMP"'</span><span class="w"> </span>EXIT
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$TMP</span><span class="s2">"</span>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="nv">REGION</span><span class="o">=</span><span class="s2">"45.0/54.5/28.0/35.5"</span>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="c1"># 1) Cut regional 1-arcmin relief grid for Zagros</span>
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>grdcut<span class="w"> </span>@earth_relief_01m<span class="w"> </span>-R<span class="si">${</span><span class="nv">REGION</span><span class="si">}</span><span class="w"> </span>-Gzagros_dem.nc
-<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="c1"># 2) Drape real GEM reverse &amp; dextral fault traces onto the 3D DEM (+35 m vertical offset so lines sit cleanly on terrain)</span>
-<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>grdtrack<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/faults/zagros_gem_reverse_thrust_unoriented.gmt"</span><span class="w"> </span>-Gzagros_dem.nc<span class="w"> </span>-sa<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'/^&gt;/{print; next} NF&gt;=3{print $1, $2, $3+45}'</span><span class="w"> </span>&gt;<span class="w"> </span>zagros_rev_3d.txt
-<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>grdtrack<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROC</span><span class="si">}</span><span class="s2">/faults/zagros_gem_dextral.gmt"</span><span class="w"> </span>-Gzagros_dem.nc<span class="w"> </span>-sa<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'/^&gt;/{print; next} NF&gt;=3{print $1, $2, $3+55}'</span><span class="w"> </span>&gt;<span class="w"> </span>zagros_dex_3d.txt
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>
-<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>legend_z3d.json<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
-<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="s">[</span>
-<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="s">  {"label": "گسل‌های راندگی زاگرس (GEM روی DEM)", "type": "line", "color": "#dc2626", "width": 1.8},</span>
-<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="s">  {"label": "گسل‌های امتدادلغز راست‌بر (جوان اصلی و کازرون)", "type": "line", "color": "#1d4ed8", "width": 1.8}</span>
-<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="s">]</span>
-<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="s">EOF</span>
-<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>
-<a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>begin<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/fig04_zagros_3d_terrain_faults"</span><span class="w"> </span>png,pdf<span class="w"> </span>E300
-<a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>FONT_ANNOT_PRIMARY<span class="w"> </span>8p,Helvetica,black<span class="w"> </span>FONT_LABEL<span class="w"> </span>9p,Helvetica,black
-<a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a>
-<a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>makecpt<span class="w"> </span>-Coleron<span class="w"> </span>-T-1000/4500/250<span class="w"> </span>-Z<span class="w"> </span>-H<span class="w"> </span>&gt;<span class="w"> </span>zagros_oleron.cpt
-<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="w">  </span><span class="c1"># 3D illuminated topography with explicit Crameri oleron CPT</span>
-<a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>grdview<span class="w"> </span>zagros_dem.nc<span class="w"> </span>-R<span class="si">${</span><span class="nv">REGION</span><span class="si">}</span>/-500/4600<span class="w"> </span>-JM14c<span class="w"> </span>-JZ2.6c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a><span class="w">    </span>-Czagros_oleron.cpt<span class="w"> </span>-Qs<span class="w"> </span>-I+a315+nt0.8<span class="w"> </span>-N-500+g#cbd5e1<span class="w"> </span>-Wf0.5p,#475569<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="w">    </span>-Bxa2f1<span class="w"> </span>-Bya2f1<span class="w"> </span>-Bza2000f1000+l<span class="s2">"Elevation (m)"</span><span class="w"> </span>-BWSneZ<span class="w"> </span>-p152/28
-<a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a>
-<a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a><span class="w">  </span><span class="c1"># Overlay 3D-draped real GEM faults</span>
-<a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot3d<span class="w"> </span>zagros_rev_3d.txt<span class="w"> </span>-R<span class="si">${</span><span class="nv">REGION</span><span class="si">}</span>/-500/4600<span class="w"> </span>-JM14c<span class="w"> </span>-JZ2.6c<span class="w"> </span>-W1.2p,#dc2626<span class="w"> </span>-p152/28
-<a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>plot3d<span class="w"> </span>zagros_dex_3d.txt<span class="w"> </span>-R<span class="si">${</span><span class="nv">REGION</span><span class="si">}</span>/-500/4600<span class="w"> </span>-JM14c<span class="w"> </span>-JZ2.6c<span class="w"> </span>-W1.5p,#1d4ed8<span class="w"> </span>-p152/28
-<a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a>
-<a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>colorbar<span class="w"> </span>-DJBC+w10c/0.32c+o0c/0.75c+h+e<span class="w"> </span>-Czagros_oleron.cpt<span class="w"> </span>-Bxa1000f500
-<a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a>
-<a id="__codelineno-1-52" name="__codelineno-1-52" href="#__codelineno-1-52"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"نمای سه‌بعدی توپوگرافی و گسل‌های فعال کمربند زاگرس (grdview + grdtrack + plot3d)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-53" name="__codelineno-1-53" href="#__codelineno-1-53"></a><span class="w">    </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.72c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-54" name="__codelineno-1-54" href="#__codelineno-1-54"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Bold 12"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-55" name="__codelineno-1-55" href="#__codelineno-1-55"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"مدل ارتفاعی SRTM15 (@earth_relief_01m) همراه با گسل‌های راندگی و راست‌بر پایگاه GEM — زاویه دید ۱۵۲° / ارتفاع ۲۸°"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-56" name="__codelineno-1-56" href="#__codelineno-1-56"></a><span class="w">    </span>--anchor<span class="w"> </span>TC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>BC<span class="w"> </span>--offset<span class="w"> </span>0c/0.22c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-57" name="__codelineno-1-57" href="#__codelineno-1-57"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Estedad Medium 8"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#475569"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-58" name="__codelineno-1-58" href="#__codelineno-1-58"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>place<span class="w"> </span><span class="s2">"ارتفاع توپوگرافی (متر)"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-59" name="__codelineno-1-59" href="#__codelineno-1-59"></a><span class="w">    </span>--anchor<span class="w"> </span>BC<span class="w"> </span>--outside<span class="w"> </span>--justify<span class="w"> </span>TC<span class="w"> </span>--offset<span class="w"> </span>0c/1.55c<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-60" name="__codelineno-1-60" href="#__codelineno-1-60"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Vazirmatn Regular 9"</span><span class="w"> </span>--color<span class="w"> </span><span class="s2">"#0f172a"</span><span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-61" name="__codelineno-1-61" href="#__codelineno-1-61"></a>
-<a id="__codelineno-1-62" name="__codelineno-1-62" href="#__codelineno-1-62"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$FA</span><span class="s2">"</span><span class="w"> </span>legend<span class="w"> </span>--spec<span class="w"> </span>legend_z3d.json<span class="w"> </span>--title<span class="w"> </span><span class="s2">"لایه‌های گسلی سه‌بعدی"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-63" name="__codelineno-1-63" href="#__codelineno-1-63"></a><span class="w">    </span>--font<span class="w"> </span><span class="s2">"Estedad Regular 7.5"</span><span class="w"> </span>--title-font<span class="w"> </span><span class="s2">"Vazirmatn Bold 8.5"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-64" name="__codelineno-1-64" href="#__codelineno-1-64"></a><span class="w">    </span>--place<span class="w"> </span>--anchor<span class="w"> </span>TR<span class="w"> </span>--justify<span class="w"> </span>TR<span class="w"> </span>--offset<span class="w"> </span><span class="m">0</span>.15c/0.15c<span class="w"> </span>--gmt<span class="w"> </span><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span>
-<a id="__codelineno-1-65" name="__codelineno-1-65" href="#__codelineno-1-65"></a><span class="s2">"</span><span class="nv">$GMT</span><span class="s2">"</span><span class="w"> </span>end
-<a id="__codelineno-1-66" name="__codelineno-1-66" href="#__codelineno-1-66"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Generated </span><span class="si">${</span><span class="nv">OUT</span><span class="si">}</span><span class="s2">/fig04_zagros_3d_terrain_faults.png"</span>
-</code></pre></div>
+<p>```bash</p>
+<h1 id="usrbinenv-bash">!/usr/bin/env bash<a class="headerlink" href="#usrbinenv-bash" title="Permanent link">&para;</a></h1>
+<h1 id="example-04-3d-zagros-terrain-draped-real-gem-active-faults">Example 04: 3D Zagros Terrain &amp; Draped Real GEM Active Faults<a class="headerlink" href="#example-04-3d-zagros-terrain-draped-real-gem-active-faults" title="Permanent link">&para;</a></h1>
+<h1 id="inspired-by-gmt-china-ex029-concept-independently-implemented-for-the-zagros">Inspired by GMT-China ex029 concept, independently implemented for the Zagros<a class="headerlink" href="#inspired-by-gmt-china-ex029-concept-independently-implemented-for-the-zagros" title="Permanent link">&para;</a></h1>
+<h1 id="fold-and-thrust-belt-using-earth_relief_01m-grdtrack-grdview-and-plot3d">Fold-and-Thrust Belt using @earth_relief_01m, grdtrack, grdview, and plot3d.<a class="headerlink" href="#fold-and-thrust-belt-using-earth_relief_01m-grdtrack-grdview-and-plot3d" title="Permanent link">&para;</a></h1>
+<p>set -euo pipefail</p>
+<p>GMT="<span class="arithmatex">\({GMT_BIN:-gmt}"
+SCRIPT_DIR="\)</span>(cd "<span BASH_SOURCE_0_ class="arithmatex">\((dirname "\)</span>")" &amp;&amp; pwd)"</p>
 </details>
+<p>REPO="<span class="arithmatex">\({GMT_FARSI_REPO:-\)</span>(cd "<span class="arithmatex">\({SCRIPT_DIR}/../.." &amp;&amp; pwd)}"
+    PROC="\)</span>{GMT_FARSI_DATA_DIR:-<span REPO class="arithmatex">\({HOME}/GMT-Farsi-Data}/processed"
+    FA="\)</span>/scripts/gmt_persian.py"
+    OUT="<span class="arithmatex">\({REPO}/docs/assets/figures"
+    mkdir -p "\)</span>OUT"
+    export GS_FONTPATH="${HOME}/.local/share/fonts/persian"</p>
+<div class="highlight"><pre><span></span><code>TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+cd "$TMP"
+
+REGION="45.0/54.5/28.0/35.5"
+
+# 1) Cut regional 1-arcmin relief grid for Zagros
+"$GMT" grdcut @earth_relief_01m -R${REGION} -Gzagros_dem.nc
+
+# 2) Drape real GEM reverse &amp; dextral fault traces onto the 3D DEM (+35 m vertical offset so lines sit cleanly on terrain)
+"$GMT" grdtrack "${PROC}/faults/zagros_gem_reverse_thrust_unoriented.gmt" -Gzagros_dem.nc -sa \
+  | awk '/^&gt;/{print; next} NF&gt;=3{print $1, $2, $3+45}' &gt; zagros_rev_3d.txt
+"$GMT" grdtrack "${PROC}/faults/zagros_gem_dextral.gmt" -Gzagros_dem.nc -sa \
+  | awk '/^&gt;/{print; next} NF&gt;=3{print $1, $2, $3+55}' &gt; zagros_dex_3d.txt
+
+cat &gt; legend_z3d.json &lt;&lt;'EOF'
+[
+  {"label": "گسل‌های راندگی زاگرس (GEM روی DEM)", "type": "line", "color": "#dc2626", "width": 1.8},
+  {"label": "گسل‌های امتدادلغز راست‌بر (جوان اصلی و کازرون)", "type": "line", "color": "#1d4ed8", "width": 1.8}
+]
+EOF
+
+"$GMT" begin "${OUT}/fig04_zagros_3d_terrain_faults" png,pdf E300
+  "$GMT" set FONT_ANNOT_PRIMARY 8p,Helvetica,black FONT_LABEL 9p,Helvetica,black
+
+  "$GMT" makecpt -Coleron -T-1000/4500/250 -Z -H &gt; zagros_oleron.cpt
+  # 3D illuminated topography with explicit Crameri oleron CPT
+  "$GMT" grdview zagros_dem.nc -R${REGION}/-500/4600 -JM14c -JZ2.6c \
+    -Czagros_oleron.cpt -Qs -I+a315+nt0.8 -N-500+g#cbd5e1 -Wf0.5p,#475569 \
+    -Bxa2f1 -Bya2f1 -Bza2000f1000+l"Elevation (m)" -BWSneZ -p152/28
+
+  # Overlay 3D-draped real GEM faults
+  "$GMT" plot3d zagros_rev_3d.txt -R${REGION}/-500/4600 -JM14c -JZ2.6c -W1.2p,#dc2626 -p152/28
+  "$GMT" plot3d zagros_dex_3d.txt -R${REGION}/-500/4600 -JM14c -JZ2.6c -W1.5p,#1d4ed8 -p152/28
+
+  "$GMT" colorbar -DJBC+w10c/0.32c+o0c/0.75c+h+e -Czagros_oleron.cpt -Bxa1000f500
+
+  "$FA" place "نمای سه‌بعدی توپوگرافی و گسل‌های فعال کمربند زاگرس (grdview + grdtrack + plot3d)" \
+    --anchor TC --outside --justify BC --offset 0c/0.72c \
+    --font "Vazirmatn Bold 12" --color "#0f172a" --gmt "$GMT"
+  "$FA" place "مدل ارتفاعی SRTM15 (@earth_relief_01m) همراه با گسل‌های راندگی و راست‌بر پایگاه GEM — زاویه دید ۱۵۲° / ارتفاع ۲۸°" \
+    --anchor TC --outside --justify BC --offset 0c/0.22c \
+    --font "Estedad Medium 8" --color "#475569" --gmt "$GMT"
+  "$FA" place "ارتفاع توپوگرافی (متر)" \
+    --anchor BC --outside --justify TC --offset 0c/1.55c \
+    --font "Vazirmatn Regular 9" --color "#0f172a" --gmt "$GMT"
+
+  "$FA" legend --spec legend_z3d.json --title "لایه‌های گسلی سه‌بعدی" \
+    --font "Estedad Regular 7.5" --title-font "Vazirmatn Bold 8.5" \
+    --place --anchor TR --justify TR --offset 0.15c/0.15c --gmt "$GMT"
+"$GMT" end
+echo "Generated ${OUT}/fig04_zagros_3d_terrain_faults.png"
+```
+</code></pre></div>
 
 
 

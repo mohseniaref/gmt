@@ -3,7 +3,7 @@
 GMT-Farsi Reproducible Scientific & Historical Dataset Acquisition Engine.
 
 Downloads only legally accessible, open-license numerical datasets into an
-external cache directory (/raid2-gpu2/maref/GMT-Farsi-Data by default), computes
+external cache directory ($GMT_FARSI_DATA_DIR by default), computes
 SHA-256 checksums, validates non-empty contents, and writes a machine-readable
 registry to GMT-Farsi/dataset_registry/dataset_registry.json.
 
@@ -22,8 +22,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-DATA_ROOT = Path(os.environ.get("GMT_FARSI_DATA", "/raid2-gpu2/maref/GMT-Farsi-Data"))
-REPO_ROOT = Path("/raid2-gpu2/maref/Thesis_final_project/GMT-Farsi")
+DATA_ROOT = Path(os.environ.get("GMT_FARSI_DATA_DIR") or os.environ.get("GMT_FARSI_DATA") or str(Path.home() / "GMT-Farsi-Data"))
+REPO_ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_PATH = REPO_ROOT / "dataset_registry" / "dataset_registry.json"
 
 
