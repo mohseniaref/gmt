@@ -2034,9 +2034,9 @@
 <li>پشتیبانی از نیم‌فاصله (<code>U+200C</code> — مثلاً در «رشته‌کوه»، «نصب‌شده»، «میلی‌متر»).</li>
 </ul>
 <div class="admonition warning">
-<p class="admonition-title">تفاوت متن برداری تبدیل‌شده به منحنی (Outlined) با متن قابل جستجو</p>
+<p class="admonition-title">تفاوت متن برداری تبدیل‌شده به منحنی (Outlined) با متن قابل جستجو و شفافیت (Transparency)</p>
 <p>در خط‌لوله <code>scripts/gmt_persian.py</code>، متن فارسی ابتدا توسط <strong>Pango + HarfBuzz</strong> شکل‌دهی شده و سپس با <code>PangoCairo.layout_path()</code> و <code>ctx.fill()</code> به <strong>منحنی‌های برداری خالص Bézier (EPS)</strong> تبدیل می‌شود.
-- <strong>مزیت کلیدی</strong>: کیفیت بی‌نهایت برداری در PDF/EPS و حذف کامل خطای عدم شناسایی فونت در Ghostscript، Adobe Illustrator و Inkscape.
+- <strong>تضمین ۱۰۰٪ برداری بدون رستر شدن پنهان</strong>: از آنجا که استاندارد PostScript/EPS کانال آلفا (شفافیت بومی) ندارد، مقادیر آلفای داخلی پیش از نوشتن EPS روی پس‌زمینه ترکیب (Pre-composite) می‌شوند تا Cairo هیچ‌گاه تصویر رستری جایگزین (<code>% Fallback Image</code> با دقت ۳۰۰ نقطه بر اینچ) تولید نکند. برای ایجاد شفافیت برداری کادر یا راهنما روی نقشه، از گزینه <code>--transparency 12</code> (معادل <code>gmt image -t12</code>) استفاده کنید.
 - <strong>محدودیت مستند</strong>: برچسب‌های فارسی تبدیل‌شده به مسیر برداری در فایل PDF قابل انتخاب/کپی متنی (Searchable Text) نیستند؛ برای برچسب‌های انگلیسی محورها (<code>-B</code>) همچنان فونت بومی GMT حفظ می‌شود.</p>
 </div>
 <hr />
