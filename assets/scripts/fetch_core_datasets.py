@@ -42,7 +42,7 @@ def download_with_retry(url: str, dest: Path, retries: int = 3, timeout: int = 9
     last_err = ""
     for attempt in range(1, retries + 1):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "GMT-Farsi-DataAcq/1.0 (+https://github.com/mohseniaref-InSAR/GMT-Farsi)"})
+            req = urllib.request.Request(url, headers={"User-Agent": "GMT-Farsi-DataAcq/1.0 (+https://github.com/mohseniaref/gmt)"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 data = resp.read()
             if len(data) < 50:
