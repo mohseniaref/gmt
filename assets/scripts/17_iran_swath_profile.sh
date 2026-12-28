@@ -72,18 +72,19 @@ EOF
     "$GMT" plot mean_z.xy -W1.6p,#0f766e
     printf "0 0\n1280 0\n" | "$GMT" plot -W0.6p,#475569,--
 
-    "$FA" place "خلیج فارس" --lon 65 --lat 550 --font "Vazirmatn Bold 7.2" --color "#0369a1" --gmt "$GMT"
-    "$FA" place "رشته‌کوه زاگرس" --lon 560 --lat 4350 --font "Estedad Bold 8.0" --color "#7f1d1d" --halo-color white --halo-width 1.6 --gmt "$GMT"
-    "$FA" place "فلات مرکزی ایران" --lon 740 --lat 3250 --font "Estedad Bold 7.8" --color "#475569" --halo-color white --halo-width 1.6 --gmt "$GMT"
-    "$FA" place "رشته‌کوه البرز (دماوند)" --lon 1060 --lat 5250 --font "Estedad Bold 7.8" --color "#7f1d1d" --halo-color white --halo-width 1.6 --gmt "$GMT"
-    "$FA" place "دریای خزر" --lon 1225 --lat 650 --font "Vazirmatn Bold 7.2" --color "#0369a1" --gmt "$GMT"
+    "$FA" place "خلیج فارس" --lon 82 --lat 550 --font "Vazirmatn Bold 6.8" --color "#0369a1" --gmt "$GMT"
+    "$FA" place "رشته‌کوه زاگرس" --lon 585 --lat 4350 --font "Estedad Bold 7.4" --color "#7f1d1d" --halo-color white --halo-width 1.5 --gmt "$GMT"
+    "$FA" place "فلات مرکزی ایران" --lon 740 --lat 3250 --font "Estedad Bold 7.2" --color "#475569" --halo-color white --halo-width 1.5 --gmt "$GMT"
+    "$FA" place "رشته‌کوه البرز (دماوند)" --lon 1055 --lat 5250 --font "Estedad Bold 7.4" --color "#7f1d1d" --halo-color white --halo-width 1.5 --gmt "$GMT"
+    "$FA" place "دریای خزر" --lon 1205 --lat 650 --font "Vazirmatn Bold 6.8" --color "#0369a1" --gmt "$GMT"
 
     "$FA" place "ارتفاع (متر)" --anchor TL --outside --justify BL --offset 0c/0.12c \
       --font "Vazirmatn Medium 7.6" --color "#334155" --gmt "$GMT"
     "$FA" place "فاصله از جنوب به شمال (کیلومتر)" --anchor BC --outside --justify TC --offset 0c/0.62c \
       --font "Vazirmatn Regular 8.5" --color "#0f172a" --gmt "$GMT"
-    "$FA" legend --spec legend_swath.json --font "Vazirmatn Regular 6.4" --bg "#ffffffeb" --border "#64748b" \
-      --place --anchor TL --justify TL --offset 0.16c/0.16c --gmt "$GMT"
+    "$FA" legend --spec legend_swath.json --font "Vazirmatn Regular 5.1" --pad 4.0 --row-gap 2.2 --swatch-w 13 \
+      --bg "#ffffffeb" --border "#64748b" \
+      --place --anchor TL --justify TL --offset 0.14c/0.14c --gmt "$GMT"
   "$GMT" subplot end
 "$GMT" end
 echo "Generated ${OUT}/fig17_iran_swath_profile.png"

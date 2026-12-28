@@ -71,7 +71,7 @@ cat > legend_ach.json <<'EOF'
   {"label": "گستره قلمرو هخامنشی (حدود ۵۰۰ پ.م.)", "type": "box", "color": "#b4530966", "stroke": "#7c2d12"},
   {"label": "پهنه مرزی تقریبی تاریخی", "type": "dashed", "color": "#7c2d12", "width": 1.3},
   {"label": "راه شاهی هخامنشی (شوش تا سارد)", "type": "line", "color": "#991b1b", "width": 1.4},
-  {"label": "پایتخت‌های شاهنشاهی", "type": "square", "color": "#dc2626", "stroke": "#111827"},
+  {"label": "پایتخت‌های دوران هخامنشی", "type": "square", "color": "#dc2626", "stroke": "#111827"},
   {"label": "شهرهای مهم ساتراپی‌ها", "type": "circle", "color": "#f59e0b", "stroke": "#111827", "size": 3.0}
 ]
 EOF
@@ -97,60 +97,61 @@ EOF
   "$GMT" plot ach_cities.xy -Sc0.15c -G#f59e0b -W0.5p,#1e293b
   "$GMT" plot ach_capitals.xy -Ss0.22c -G#dc2626 -W0.65p,#111827
 
-  # Scale bar (cleanly inset from conic border)
-  "$GMT" basemap -LjBR+c32+w1000k+f+o1.15c/0.55c+l"km" --FONT_ANNOT_PRIMARY=7p,Helvetica,#1e293b --FONT_LABEL=7p,Helvetica,#1e293b
+  # Scale bar placed cleanly OUTSIDE south-right of the conic frame (unobstructed & balanced with legend)
+  "$GMT" basemap -LJBR+c32+w1000k+f+o0.25c/1.10c+l"km" --FONT_ANNOT_PRIMARY=6.8p,Helvetica,#1e293b --FONT_LABEL=6.8p,Helvetica,#1e293b
 
   # Pure Persian Title & Subtitle (refined sizing, zero English clutter)
-  "$FA" place "شاهنشاهی هخامنشی در عصر داریوش بزرگ (حدود ۵۰۰ پیش از میلاد)" \
+  "$FA" place "دوران هخامنشی در عصر داریوش بزرگ (حدود ۵۰۰ پیش از میلاد)" \
     --anchor TC --outside --justify BC --offset 0c/0.58c \
     --font "Estedad Bold 13" --color "#1e293b" --gmt "$GMT"
   "$FA" place "پایتخت‌ها، ساتراپی‌های اصلی و مسیر راه شاهی از شوش تا سارد" \
     --anchor TC --outside --justify BC --offset 0c/0.14c \
     --font "Vazirmatn Medium 8.5" --color "#475569" --gmt "$GMT"
 
-  # Royal Capitals (crisp refined typography, deconflicted)
-  "$FA" place "تخت جمشید" --lon 52.35 --lat 29.10 --font "Vazirmatn Bold 6.8" --color "#7f1d1d" --halo-color "#fffdf7" --halo-width 1.8 --gmt "$GMT"
-  "$FA" place "پاسارگاد" --lon 54.65 --lat 30.55 --font "Vazirmatn Medium 6.2" --color "#7f1d1d" --halo-color "#fffdf7" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "شوش" --lon 47.45 --lat 31.85 --font "Vazirmatn Bold 7.0" --color "#7f1d1d" --halo-color "#fffdf7" --halo-width 1.8 --gmt "$GMT"
-  "$FA" place "هگمتانه" --lon 48.60 --lat 35.50 --font "Vazirmatn Bold 6.8" --color "#7f1d1d" --halo-color "#fffdf7" --halo-width 1.8 --gmt "$GMT"
-  "$FA" place "بابل" --lon 43.75 --lat 32.10 --font "Vazirmatn Bold 6.8" --color "#7f1d1d" --halo-color "#fffdf7" --halo-width 1.8 --gmt "$GMT"
+  # Royal Capitals (refined, delicate atlas typography)
+  "$FA" place "تخت جمشید" --lon 52.20 --lat 29.10 --font "Vazirmatn Bold 5.3" --color "#7f1d1d" --halo-color "#fffdf7" --halo-width 1.3 --gmt "$GMT"
+  "$FA" place "پاسارگاد" --lon 54.65 --lat 30.65 --font "Vazirmatn Medium 5.0" --color "#7f1d1d" --halo-color "#fffdf7" --halo-width 1.2 --gmt "$GMT"
+  "$FA" place "شوش" --lon 48.20 --lat 31.45 --font "Vazirmatn Bold 5.4" --color "#7f1d1d" --halo-color "#fffdf7" --halo-width 1.3 --gmt "$GMT"
+  "$FA" place "هگمتانه" --lon 48.75 --lat 35.45 --font "Vazirmatn Bold 5.3" --color "#7f1d1d" --halo-color "#fffdf7" --halo-width 1.3 --gmt "$GMT"
+  "$FA" place "بابل" --lon 43.45 --lat 32.15 --font "Vazirmatn Bold 5.4" --color "#7f1d1d" --halo-color "#fffdf7" --halo-width 1.3 --gmt "$GMT"
 
   # Major Satrapy Cities
-  "$FA" place "سارد" --lon 27.50 --lat 39.25 --font "Vazirmatn Medium 6.6" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "ممفیس" --lon 31.35 --lat 29.05 --font "Vazirmatn Medium 6.6" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "دمشق" --lon 37.30 --lat 33.45 --font "Vazirmatn Medium 6.4" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "ری" --lon 52.10 --lat 35.85 --font "Vazirmatn Medium 6.4" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "بلخ" --lon 66.90 --lat 36.15 --font "Vazirmatn Medium 6.6" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "مرو" --lon 62.20 --lat 38.30 --font "Vazirmatn Medium 6.4" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "سمرقند" --lon 67.80 --lat 39.20 --font "Vazirmatn Medium 6.6" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "تاکسیلا" --lon 72.80 --lat 32.95 --font "Vazirmatn Medium 6.4" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.6 --gmt "$GMT"
+  "$FA" place "سارد" --lon 27.45 --lat 39.25 --font "Vazirmatn Medium 5.2" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.2 --gmt "$GMT"
+  "$FA" place "ممفیس" --lon 31.35 --lat 29.05 --font "Vazirmatn Medium 5.2" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.2 --gmt "$GMT"
+  "$FA" place "دمشق" --lon 37.35 --lat 33.45 --font "Vazirmatn Medium 5.1" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.2 --gmt "$GMT"
+  "$FA" place "ری" --lon 52.05 --lat 35.85 --font "Vazirmatn Medium 5.1" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.2 --gmt "$GMT"
+  "$FA" place "بلخ" --lon 66.90 --lat 36.15 --font "Vazirmatn Medium 5.2" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.2 --gmt "$GMT"
+  "$FA" place "مرو" --lon 62.20 --lat 38.30 --font "Vazirmatn Medium 5.1" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.2 --gmt "$GMT"
+  "$FA" place "سمرقند" --lon 67.80 --lat 39.20 --font "Vazirmatn Medium 5.2" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.2 --gmt "$GMT"
+  "$FA" place "تاکسیلا" --lon 72.80 --lat 32.95 --font "Vazirmatn Medium 5.1" --color "#1e293b" --halo-color "#fffdf7" --halo-width 1.2 --gmt "$GMT"
 
   # Satrapies & Historical Regions (deconflicted & refined)
-  "$FA" place "پارس" --lon 55.6 --lat 28.0 --font "Estedad Bold 8.2" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "ماد" --lon 47.0 --lat 37.1 --font "Estedad Bold 8.2" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "پارت" --lon 57.5 --lat 36.4 --font "Estedad Bold 8.0" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "باختر" --lon 65.5 --lat 34.2 --font "Estedad Bold 8.0" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "سغد" --lon 64.8 --lat 41.3 --font "Estedad Bold 7.8" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "خوارزم" --lon 59.3 --lat 41.5 --font "Estedad Bold 7.6" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "مکران" --lon 61.5 --lat 27.2 --font "Estedad Bold 7.6" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "ارمنستان" --lon 43.8 --lat 40.2 --font "Estedad Bold 7.6" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "آسیای صغیر" --lon 33.2 --lat 37.3 --font "Estedad Bold 7.6" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "مصر" --lon 30.2 --lat 26.8 --font "Estedad Bold 8.2" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.6 --gmt "$GMT"
-  "$FA" place "راه شاهی" --lon 36.8 --lat 39.4 --angle -10 --font "Vazirmatn Bold 6.5" --color "#991b1b" --halo-color "#fffdf7" --halo-width 1.6 --gmt "$GMT"
+  "$FA" place "پارس" --lon 55.6 --lat 28.1 --font "Estedad Bold 6.5" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.3 --gmt "$GMT"
+  "$FA" place "ماد" --lon 47.0 --lat 37.1 --font "Estedad Bold 6.5" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.3 --gmt "$GMT"
+  "$FA" place "پارت" --lon 57.5 --lat 36.4 --font "Estedad Bold 6.4" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.3 --gmt "$GMT"
+  "$FA" place "باختر" --lon 65.5 --lat 34.2 --font "Estedad Bold 6.4" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.3 --gmt "$GMT"
+  "$FA" place "سغد" --lon 64.9 --lat 41.3 --font "Estedad Bold 6.2" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.3 --gmt "$GMT"
+  "$FA" place "خوارزم" --lon 59.1 --lat 41.5 --font "Estedad Bold 6.1" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.3 --gmt "$GMT"
+  "$FA" place "مکران" --lon 61.5 --lat 27.2 --font "Estedad Bold 6.1" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.3 --gmt "$GMT"
+  "$FA" place "ارمنستان" --lon 43.8 --lat 40.2 --font "Estedad Bold 6.1" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.3 --gmt "$GMT"
+  "$FA" place "آسیای صغیر" --lon 33.2 --lat 37.3 --font "Estedad Bold 6.1" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.3 --gmt "$GMT"
+  "$FA" place "مصر" --lon 30.2 --lat 26.8 --font "Estedad Bold 6.5" --color "#5c2d0c" --halo-color "#fffdf7cc" --halo-width 1.3 --gmt "$GMT"
+  "$FA" place "راه شاهی" --lon 36.8 --lat 39.4 --angle -10 --font "Vazirmatn Bold 5.2" --color "#991b1b" --halo-color "#fffdf7" --halo-width 1.2 --gmt "$GMT"
 
-  # Seas (soft deep blue)
-  "$FA" place "دریای خزر" --lon 51.0 --lat 41.2 --font "Estedad Bold 8.0" --color "#1e4e79" --halo-color "#e6f2fa" --halo-width 1.5 --gmt "$GMT"
-  "$FA" place "خلیج فارس" --lon 51.8 --lat 26.4 --angle -25 --font "Estedad Bold 7.4" --color "#1e4e79" --halo-color "#e6f2fa" --halo-width 1.5 --gmt "$GMT"
-  "$FA" place "دریای عمان" --lon 61.5 --lat 23.2 --font "Estedad Bold 7.6" --color "#1e4e79" --halo-color "#e6f2fa" --halo-width 1.5 --gmt "$GMT"
-  "$FA" place "دریای مدیترانه" --lon 27.0 --lat 33.8 --font "Estedad Bold 7.8" --color "#1e4e79" --halo-color "#e6f2fa" --halo-width 1.5 --gmt "$GMT"
-  "$FA" place "دریای سیاه" --lon 34.5 --lat 43.2 --font "Estedad Bold 7.6" --color "#1e4e79" --halo-color "#e6f2fa" --halo-width 1.5 --gmt "$GMT"
-  "$FA" place "دریای سرخ" --lon 37.8 --lat 23.0 --angle -55 --font "Estedad Bold 7.2" --color "#1e4e79" --halo-color "#e6f2fa" --halo-width 1.5 --gmt "$GMT"
+  # Seas (soft deep blue, refined scale)
+  "$FA" place "دریای خزر" --lon 51.0 --lat 41.2 --font "Estedad Bold 6.3" --color "#1e4e79" --halo-color "#e6f2fa" --halo-width 1.2 --gmt "$GMT"
+  "$FA" place "خلیج فارس" --lon 51.8 --lat 26.4 --angle -25 --font "Estedad Bold 5.9" --color "#1e4e79" --halo-color "#e6f2fa" --halo-width 1.2 --gmt "$GMT"
+  "$FA" place "دریای عمان" --lon 61.5 --lat 23.2 --font "Estedad Bold 6.0" --color "#1e4e79" --halo-color "#e6f2fa" --halo-width 1.2 --gmt "$GMT"
+  "$FA" place "دریای مدیترانه" --lon 27.0 --lat 33.8 --font "Estedad Bold 6.1" --color "#1e4e79" --halo-color "#e6f2fa" --halo-width 1.2 --gmt "$GMT"
+  "$FA" place "دریای سیاه" --lon 34.5 --lat 43.2 --font "Estedad Bold 6.0" --color "#1e4e79" --halo-color "#e6f2fa" --halo-width 1.2 --gmt "$GMT"
+  "$FA" place "دریای سرخ" --lon 37.8 --lat 23.0 --angle -55 --font "Estedad Bold 5.8" --color "#1e4e79" --halo-color "#e6f2fa" --halo-width 1.2 --gmt "$GMT"
 
-  # Legend placed cleanly OUTSIDE bottom-left below frame so 100% of Persis, Persepolis, Susa, Egypt & Persian Gulf are unobstructed!
+  # Legend placed cleanly OUTSIDE bottom-left below frame so 100% of map + southern scale bar are unobstructed
   "$FA" legend --spec legend_ach.json --title "راهنمای نقشه" \
-    --font "Vazirmatn Regular 6.4" --title-font "Estedad Bold 7.4" \
+    --font "Vazirmatn Regular 5.6" --title-font "Estedad Bold 6.6" \
+    --pad 5.5 --row-gap 3.0 --swatch-w 16 \
     --bg "#fffdf7" --border "#78716c" \
-    --place --anchor BC --outside --justify TC --offset 0c/0.65c --gmt "$GMT"
+    --place --anchor BL --outside --justify TL --offset 0.25c/0.75c --gmt "$GMT"
 "$GMT" end
 echo "Generated museum-grade ${OUT}/hist_achaemenid_500bce.png"
 
@@ -169,7 +170,7 @@ EOF
 
 cat > legend_parth.json <<'EOF'
 [
-  {"label": "قلمرو شاهنشاهی اشکانی (۹۱ پ.م.)", "type": "box", "color": "#0f766e66", "stroke": "#134e4a"},
+  {"label": "قلمرو دوران اشکانی (۹۱ پ.م.)", "type": "box", "color": "#0f766e66", "stroke": "#134e4a"},
   {"label": "پهنه مرزی تقریبی تاریخی", "type": "dashed", "color": "#134e4a", "width": 1.3},
   {"label": "پایتخت (تیسفون)", "type": "square", "color": "#dc2626", "stroke": "#111827"},
   {"label": "مراکز و شهرهای کلیدی", "type": "circle", "color": "#f59e0b", "stroke": "#111827", "size": 3.0}
@@ -185,7 +186,7 @@ EOF
   echo "44.58 33.09" | "$GMT" plot -Ss0.23c -G#dc2626 -W0.65p,#111827
   "$GMT" basemap -LjBR+c32+w800k+f+o0.45c/0.45c+l"km" --FONT_ANNOT_PRIMARY=7p,Helvetica,#1e293b --FONT_LABEL=7p,Helvetica,#1e293b
 
-  "$FA" place "شاهنشاهی اشکانی (پارت‌ها — برش مستند ۹۱ پیش از میلاد)" \
+  "$FA" place "دوران اشکانی (پارت‌ها — برش مستند ۹۱ پیش از میلاد)" \
     --anchor TC --outside --justify BC --offset 0c/0.56c \
     --font "Estedad Bold 13" --color "#1e293b" --gmt "$GMT"
   "$FA" place "گستره قلمرو اشکانیان در دوران مهرداد دوم، پایتخت‌ها و شهرهای مسیر جاده ابریشم" \
@@ -228,7 +229,7 @@ EOF
 
 cat > legend_sas.json <<'EOF'
 [
-  {"label": "قلمرو شاهنشاهی ساسانی (۵۴۶ میلادی)", "type": "box", "color": "#6d28d966", "stroke": "#4c1d95"},
+  {"label": "قلمرو دوران ساسانی (۵۴۶ میلادی)", "type": "box", "color": "#6d28d966", "stroke": "#4c1d95"},
   {"label": "پهنه مرزی تقریبی تاریخی", "type": "dashed", "color": "#4c1d95", "width": 1.3},
   {"label": "پایتخت (تیسفون)", "type": "square", "color": "#dc2626", "stroke": "#111827"},
   {"label": "شهرهای مهم ایران‌شهر", "type": "circle", "color": "#f59e0b", "stroke": "#111827", "size": 3.0}
@@ -244,7 +245,7 @@ EOF
   echo "44.58 33.09" | "$GMT" plot -Ss0.23c -G#dc2626 -W0.65p,#111827
   "$GMT" basemap -LjBR+c32+w800k+f+o0.45c/0.45c+l"km" --FONT_ANNOT_PRIMARY=7p,Helvetica,#1e293b --FONT_LABEL=7p,Helvetica,#1e293b
 
-  "$FA" place "شاهنشاهی ساسانی (ایران‌شهر — عصر خسرو انوشیروان، ۵۴۶ میلادی)" \
+  "$FA" place "دوران ساسانی (ایران‌شهر — عصر خسرو انوشیروان، ۵۴۶ میلادی)" \
     --anchor TC --outside --justify BC --offset 0c/0.56c \
     --font "Estedad Bold 13" --color "#1e293b" --gmt "$GMT"
   "$FA" place "گستره ایران‌شهر، پایتخت تیسفون و شهرهای شاخص پارس، خوزستان و خراسان" \
