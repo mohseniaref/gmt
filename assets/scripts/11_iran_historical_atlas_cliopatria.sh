@@ -97,8 +97,8 @@ EOF
   "$GMT" plot ach_cities.xy -Sc0.15c -G#f59e0b -W0.5p,#1e293b
   "$GMT" plot ach_capitals.xy -Ss0.22c -G#dc2626 -W0.65p,#111827
 
-  # Scale bar placed cleanly OUTSIDE south-right of the conic frame (unobstructed & balanced with legend)
-  "$GMT" basemap -LJBR+c32+w1000k+f+o0.25c/1.10c+l"km" --FONT_ANNOT_PRIMARY=6.8p,Helvetica,#1e293b --FONT_LABEL=6.8p,Helvetica,#1e293b
+  # Scale bar placed cleanly INSIDE the southern open ocean (Arabian Sea), clear of curved conic border and all labels
+  "$GMT" basemap -Lg63.5/20.5+c32+w1000k+f+l"km" --FONT_ANNOT_PRIMARY=6.5p,Helvetica,#1e293b --FONT_LABEL=6.5p,Helvetica,#1e293b
 
   # Pure Persian Title & Subtitle (refined sizing, zero English clutter)
   "$FA" place "دوران هخامنشی در عصر داریوش بزرگ (حدود ۵۰۰ پیش از میلاد)" \
@@ -146,12 +146,12 @@ EOF
   "$FA" place "دریای سیاه" --lon 34.5 --lat 43.2 --font "Estedad Bold 6.0" --color "#1e4e79" --halo-color "#e6f2fa" --halo-width 1.2 --gmt "$GMT"
   "$FA" place "دریای سرخ" --lon 37.8 --lat 23.0 --angle -55 --font "Estedad Bold 5.8" --color "#1e4e79" --halo-color "#e6f2fa" --halo-width 1.2 --gmt "$GMT"
 
-  # Legend placed cleanly OUTSIDE bottom-left below frame so 100% of map + southern scale bar are unobstructed
+  # Legend placed cleanly OUTSIDE bottom-center below frame so 100% of map is unobstructed
   "$FA" legend --spec legend_ach.json --title "راهنمای نقشه" \
     --font "Vazirmatn Regular 5.6" --title-font "Estedad Bold 6.6" \
     --pad 5.5 --row-gap 3.0 --swatch-w 16 \
     --bg "#fffdf7" --border "#78716c" \
-    --place --anchor BL --outside --justify TL --offset 0.25c/0.75c --gmt "$GMT"
+    --place --anchor BC --outside --justify TC --offset 0c/0.65c --gmt "$GMT"
 "$GMT" end
 echo "Generated museum-grade ${OUT}/hist_achaemenid_500bce.png"
 
