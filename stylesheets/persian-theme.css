@@ -1,0 +1,255 @@
+/* GMT-Farsi — Local Persian Typography (Vazirmatn & Estedad) + Scientific Atlas RTL Styling */
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../assets/fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../assets/fonts/Vazirmatn-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../assets/fonts/Vazirmatn-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../assets/fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../assets/fonts/Vazirmatn-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Estedad";
+  src: url("../assets/fonts/Estedad-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Estedad";
+  src: url("../assets/fonts/Estedad-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Estedad";
+  src: url("../assets/fonts/Estedad-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Estedad";
+  src: url("../assets/fonts/Estedad-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --md-text-font: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --md-code-font: ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+body, .md-typeset {
+  font-family: "Vazirmatn", system-ui, sans-serif;
+  line-height: 1.85;
+}
+
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-header__title {
+  font-family: "Estedad", "Vazirmatn", sans-serif;
+  font-weight: 800;
+}
+
+/* Force strict LTR for all code blocks, inline code, and math */
+.md-typeset pre,
+.md-typeset code,
+.highlight,
+.arithmatex {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.md-typeset pre {
+  text-align: left;
+}
+
+/* Scientific Figure Frame */
+.gmt-figure {
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 12px;
+  padding: 0.9rem;
+  margin: 1.4rem 0;
+  text-align: center;
+}
+.gmt-figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+}
+.gmt-figure figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.86rem;
+  color: var(--md-default-fg-color--light);
+  line-height: 1.65;
+}
+
+/* Gallery Grid */
+.atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.15rem;
+  margin: 1.25rem 0;
+}
+.atlas-card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--md-default-bg-color);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+  display: flex;
+  flex-direction: column;
+}
+.atlas-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--md-primary-fg-color);
+}
+.atlas-card img {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+.atlas-card-body {
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+.atlas-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(0, 150, 136, 0.12);
+  color: var(--md-primary-fg-color);
+}
+.atlas-card h3 {
+  margin: 0.2rem 0 !important;
+  font-size: 1rem !important;
+}
+.atlas-card p {
+  margin: 0 !important;
+  font-size: 0.84rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Provenance Metadata Table */
+.provenance-box {
+  border-right: 4px solid var(--md-primary-fg-color);
+  background: var(--md-code-bg-color);
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  margin: 1rem 0;
+  font-size: 0.88rem;
+}
+
+/* Interactive Tools Styling */
+.gmt-tool-card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin: 1.2rem 0;
+  background: var(--md-code-bg-color);
+}
+.gmt-tool-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.gmt-tool-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  flex: 1 1 160px;
+}
+.gmt-tool-row input,
+.gmt-tool-row select {
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-family: inherit;
+}
+.gmt-tool-output {
+  direction: ltr;
+  text-align: left;
+  font-family: var(--md-code-font);
+  font-size: 0.82rem;
+  padding: 0.85rem;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #e2e8f0;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* Direct Download Action Bar */
+.download-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1rem 0 1.25rem;
+}
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  border: 1px solid var(--md-primary-fg-color);
+  color: var(--md-primary-fg-color) !important;
+  background: transparent;
+  transition: all 0.16s ease;
+}
+.dl-btn:hover {
+  background: rgba(0, 150, 136, 0.12);
+  transform: translateY(-1px);
+}
+.dl-btn-primary {
+  background: var(--md-primary-fg-color) !important;
+  color: #ffffff !important;
+}
+.dl-btn-primary:hover {
+  opacity: 0.92;
+}
